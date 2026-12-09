@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch im Alltag A1 | B.Z.F Sprachbrücke</title><link rel="stylesheet" href="style.css">
+
+<style>
+
+   .alltag-page {
+    min-height: 100vh;
+    background-color: #f8f5ed;
+    background-image: url("Images/pattern.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 40px 20px 70px;
+    box-sizing: border-box;}
+
+
+    .alltag-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 35px;
+        margin-bottom: 20px;
+    }
+
+    .header-character {
+        width: 220px;
+        height: 260px;
+        object-fit: contain;
+    }
+
+    .header-title {
+        text-align: center;
+        min-width: 320px;
+    }
+
+    .header-title h1 {
+        color: #123456;
+        font-size: 46px;
+        margin: 10px 0;
+    }
+
+    .header-title p {
+        color: #666;
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .topics-container {
+        max-width: 900px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .topic-card {
+        background: white;
+        border-radius: 22px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        text-align: center;
+    }
+
+    .topic-card h2 {
+        color: #123456;
+        font-size: 18px;
+        margin: 0 0 18px;
+    }
+
+    .topic-btn {
+        width: 100%;
+        border: none;
+        background: #123456;
+        color: white;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .topic-btn.locked {
+    background: #123456;
+    color: white;
+    cursor: not-allowed;
+}
+
+    .back-btn {
+        display: block;
+        margin: 35px auto 0;
+        border: none;
+        background: #123456;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    @media (max-width: 650px) {
+        .alltag-header {
+            gap: 5px;
+        }
+
+        .header-character {
+            width: 110px;
+            height: 150px;
+        }
+
+        .header-title {
+            min-width: 0;
+        }
+
+        .header-title h1 {
+            font-size: 27px;
+        }
+
+        .header-title p {
+            font-size: 13px;
+        }
+
+        .topics-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head><body><section class="alltag-page"><!-- Header -->
+<div class="alltag-header">
+
+    <!-- Anna: شمال -->
+    <img src="Images/Anna im alltag.png"
+         alt="Anna im Alltag"
+         class="header-character">
+
+    <!-- العنوان: في المنتصف -->
+    <div class="header-title">
+        <h1>Deutsch im Alltag</h1>
+       <p style="color: #c9a227;">Deutsch, wie man es wirklich im Alltag hört und benutzt.</p>
+    </div>
+
+    <!-- Lukas: يمين -->
+    <img src="Images/Lukas im alltag.png"
+         alt="Lukas im Alltag"
+         class="header-character">
+
+</div>
+
+<!-- Topics -->
+<div class="topics-container">
+
+    <div class="topic-card">
+        <h2>01. Kennenlernen &amp; über mich sprechen</h2>
+       <button class="topic-btn" onclick="window.location.href='thema.html'">
+    Öffnen
+</button>
+    </div>
+
+    <div class="topic-card">
+        <h2>02. Freizeit, Hobbys &amp; Interessen</h2>
+        <button class="topic-btn locked">🔒 Gesperrt</button>
+    </div>
+
+    <div class="topic-card">
+        <h2>03. Verabreden &amp; Termine</h2>
+        <button class="topic-btn locked">🔒 Gesperrt</button>
+    </div>
+
+    <div class="topic-card">
+        <h2>04. Essen, Café &amp; Restaurant</h2>
+        <button class="topic-btn locked">🔒 Gesperrt</button>
+    </div>
+
+    <div class="topic-card">
+        <h2>05. Einkaufen &amp; Bezahlen</h2>
+        <button class="topic-btn locked">🔒 Gesperrt</button>
+    </div>
+
+    <div class="topic-card">
+        <h2>06. Familie, Zuhause &amp; mein Alltag</h2>
+        <button class="topic-btn locked">🔒 Gesperrt</button>
+    </div>
+    <div class="topic-card">
+        <h2>07. In der Stadt &amp; unterwegs</h2>
+        <button class="topic-btn locked">🔒 Gesperrt</button>
+    </div>
+
+    <div class="topic-card">
+        <h2>08. Alltagssituationen &amp; freies Sprechen</h2>
+        <button class="topic-btn locked">🔒 Gesperrt</button>
+    </div>
+
+</div>
+
+<!-- Back Button -->
+<button class="back-btn" onclick="history.back()">
+    Zurück
+</button>
+
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+    "https://lzooytiklkroafogjfex.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_SZZ-L2UjYpH0BsepiOsm6A_glMCothd";
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+
+async function loadAlltagAccess() {
+
+    const {
+        data: { user }
+    } = await supabaseClient.auth.getUser();
+
+    if (!user) return;
+
+    const { data, error } = await supabaseClient
+        .from("lesson_access")
+        .select("lesson_number, is_open")
+        .eq("email", user.email)
+        .gte("lesson_number", 13)
+        .lte("lesson_number", 20);
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    const accessMap = {};
+
+    data.forEach(function(item) {
+        accessMap[item.lesson_number] = item.is_open;
+    });
+
+
+    const topicCards =
+        document.querySelectorAll(".topic-card");
+
+
+    topicCards.forEach(function(card, index) {
+
+        const lessonNumber = index + 13;
+
+        const button =
+            card.querySelector(".topic-btn");
+
+        if (accessMap[lessonNumber] === true) {
+
+            button.classList.remove("locked");
+
+            button.innerHTML = "🔓 Öffnen";
+
+            button.classList.add("open");
+
+            button.style.cursor = "pointer";
+
+        }
+
+    });
+
+}
+
+
+loadAlltagAccess();
+
+</script>
+</body>
+</html>

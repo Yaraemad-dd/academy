@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deutsch im Alltag – Thema 1 | B.Z.F Sprachbrücke</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f5ed;
+        }
+
+        .thema-page {
+            min-height: 100vh;
+            padding: 40px 20px 70px;
+            box-sizing: border-box;
+        }
+
+        .thema-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .thema-header h1 {
+            color: #123456;
+            font-size: 42px;
+            margin: 10px 0;
+        }
+
+        .thema-header p {
+            color: #c9a227;
+            font-size: 18px;
+        }
+
+        .sentence-list {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .sentence {
+            background: white;
+            border-radius: 18px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+        }
+
+        .sentence-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+}
+
+.german {
+    color: #123456;
+    font-size: 20px;
+    font-weight: bold;
+    direction: ltr;
+    text-align: left;
+    flex: 1.5;
+    min-width: 0;
+}
+
+.translation {
+    color: #555;
+    direction: rtl;
+    text-align: right;
+    flex: 1;
+    min-width: 0;
+}
+
+.type-container {
+    flex-shrink: 0;
+}
+
+
+
+        .phrase-type {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .Neutral {
+            background: #e8eef4;
+            color: #123456;
+        }
+
+        .Umgangssprache {
+            background: #fff3cd;
+            color: #8a6800;
+        }
+
+        .Formell {
+            background: #e5e5e5;
+            color: #444;
+        }
+
+        .section-title {
+            color: #123456;
+            margin-top: 40px;
+            border-bottom: 2px solid #c9a227;
+            padding-bottom: 8px;
+        }
+
+        .section-title div {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .section-title small {
+            display: block;
+            margin-top: 5px;
+            color: #777;
+            direction: rtl;
+        }
+
+        .audio-btn {
+    flex-shrink: 0;
+    margin-left: auto;
+    border: none;
+    background: #123456;
+    color: white;
+    width: 42px;
+    height: 38px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+        .back-btn {
+            display: block;
+            margin: 40px auto 0;
+            border: none;
+            background: #123456;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="thema-page">
+
+    <div class="thema-header">
+        <h1>Deutsch im Alltag</h1>
+        <p>Thema 1 – Kennenlernen &amp; über mich sprechen</p>
+    </div>
+
+    <div id="sentence-list" class="sentence-list">
+
+    </div>
+
+    <button class="back-btn" onclick="history.back()">
+        Zurück
+    </button>
+
+</section>
+<script src="./thema.js"></script>
+
+</body>
+</html>

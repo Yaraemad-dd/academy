@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>B.Z.F Sprachbrücke - Student</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .feedback-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0, 0, 0, 0.78);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .feedback-modal.active {
+            display: flex;
+        }
+
+        .feedback-window {
+            width: min(900px, 94vw);
+            height: min(800px, 90vh);
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .feedback-header {
+            height: 64px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .feedback-header img {
+            position: absolute;
+            left: 20px;
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .feedback-header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .feedback-close {
+            position: absolute;
+            right: 18px;
+            top: 14px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: #f1f1f1;
+            color: #222;
+            font-size: 25px;
+            line-height: 36px;
+            cursor: pointer;
+        }
+
+        .feedback-viewer {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 18px;
+            background: #f5f6f8;
+        }
+
+        .feedback-image-container {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #ffffff;
+            border-radius: 12px;
+        }
+
+        .feedback-image-container img {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .feedback-arrow {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border: none;
+            border-radius: 50%;
+            background: #123456;
+            color: #ffffff;
+            font-size: 30px;
+            line-height: 46px;
+            cursor: pointer;
+        }
+
+        .feedback-footer {
+            height: 64px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+            border-top: 1px solid #eeeeee;
+        }
+
+        #feedbackCounter {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .feedback-back {
+            border: none;
+            background: #123456;
+            color: #ffffff;
+            padding: 11px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        body.feedback-open {
+            overflow: hidden;
+        }
+
+        @media (max-width: 700px) {
+            .feedback-modal {
+                padding: 10px;
+            }
+
+            .feedback-window {
+                width: 96vw;
+                height: 94vh;
+                border-radius: 14px;
+            }
+
+            .feedback-viewer {
+                gap: 6px;
+                padding: 10px;
+            }
+
+            .feedback-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 25px;
+                line-height: 40px;
+            }
+
+            .feedback-footer {
+                padding: 0 12px;
+            }
+        }
+
+        .settings-trigger {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 9px;
+            background: #123456;
+            color: white;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .settings-trigger:hover {
+            background: #0d2943;
+        }
+
+        .hero-profile-circle {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 6px solid rgba(255,255,255,0.9);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+        }
+
+        .hero-profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 99998;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s;
+        }
+
+        .settings-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 350px;
+            max-width: 88vw;
+            height: 100vh;
+            background: white;
+            z-index: 99999;
+            box-shadow: 10px 0 40px rgba(0,0,0,0.15);
+            transform: translateX(-105%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .settings-panel.active {
+            transform: translateX(0);
+        }
+
+        .settings-panel-header {
+            height: 75px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eeeeee;
+            flex-shrink: 0;
+        }
+
+        .settings-panel-logo {
+            width: 115px;
+            height: auto;
+        }
+
+        .settings-panel-close {
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: #f3f4f6;
+            color: #123456;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .settings-profile {
+            padding: 22px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 1px solid #eeeeee;
+            flex-shrink: 0;
+        }
+
+        .settings-profile-image {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f3f4f6;
+            flex-shrink: 0;
+        }
+
+        .settings-profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .settings-profile strong {
+            display: block;
+            color: #123456;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .settings-profile span {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .settings-menu {
+            padding: 12px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .settings-menu > button,
+        .settings-menu-item {
+            width: 100%;
+            min-height: 68px;
+            padding: 12px;
+            box-sizing: border-box;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-align: left;
+            color: #123456;
+            font-family: inherit;
+        }
+
+        .settings-menu > button {
+            cursor: pointer;
+        }
+
+        .settings-menu > button:hover,
+        .settings-menu-item:hover {
+            background: #f5f7fb;
+        }
+
+        .settings-menu > button > span,
+        .settings-menu-item > span {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #f1f4f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .settings-menu strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .settings-menu small {
+            display: block;
+            color: #888;
+            font-size: 11px;
+        }
+
+        .settings-menu-item select {
+            margin-left: auto;
+            padding: 7px 9px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            color: #123456;
+            background: white;
+        }
+
+        .settings-panel-footer {
+            padding: 18px;
+            border-top: 1px solid #eeeeee;
+            flex-shrink: 0;
+        }
+
+        .settings-logout-panel {
+            width: 100%;
+            height: 45px;
+            border: none;
+            border-radius: 10px;
+            background: #123456;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .settings-logout-panel:hover {
+            background: #0d2943;
+        }
+
+        .profile-edit {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .profile-edit.active {
+            display: flex;
+        }
+
+        .settings-menu.hidden {
+            display: none;
+        }
+
+        .settings-panel-footer.hidden {
+            display: none;
+        }
+
+        .profile-edit-header {
+            height: 65px;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #eeeeee;
+            flex-shrink: 0;
+        }
+
+        .profile-edit-back {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 50%;
+            background: #f1f4f8;
+            color: #123456;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .profile-edit-header strong {
+            color: #123456;
+            font-size: 17px;
+        }
+
+        .profile-edit-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .profile-edit-photo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .profile-edit-photo-circle {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f1f4f8;
+            border: 4px solid #ffffff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            margin-bottom: 12px;
+        }
+
+        .profile-edit-photo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-photo-button {
+            border: none;
+            background: #123456;
+            color: white;
+            padding: 9px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        #profileEditImageInput {
+            display: none;
+        }
+
+        .profile-field {
+            margin-bottom: 15px;
+        }
+
+        .profile-field label {
+            display: block;
+            color: #123456;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .profile-field input,
+        .profile-field select {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            box-sizing: border-box;
+            border: 1px solid #dfe3e8;
+            border-radius: 9px;
+            background: #ffffff;
+            color: #123456;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .profile-field input:focus,
+        .profile-field select:focus {
+            border-color: #123456;
+        }
+
+        .profile-email-note {
+            font-size: 10px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .profile-save-button {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 10px;
+            background: #123456;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .profile-save-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .profile-message {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 10px;
+            min-height: 18px;
+        }
+
+        .password-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            background: rgba(0,0,0,0.48);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .password-modal.active {
+            display: flex;
+        }
+
+        .password-window {
+            width: min(390px, 94vw);
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-sizing: border-box;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .password-window h2 {
+            margin: 0 0 7px;
+            color: #123456;
+            font-size: 20px;
+        }
+
+        .password-window p {
+            margin: 0 0 20px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .password-field {
+            margin-bottom: 14px;
+        }
+
+        .password-field label {
+            display: block;
+            color: #123456;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .password-field input {
+            width: 100%;
+            height: 44px;
+            box-sizing: border-box;
+            padding: 0 12px;
+            border: 1px solid #dfe3e8;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .password-field input:focus {
+            border-color: #123456;
+        }
+
+        .password-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .password-cancel,
+        .password-save {
+            flex: 1;
+            height: 44px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .password-cancel {
+            background: #f1f4f8;
+            color: #123456;
+        }
+
+        .password-save {
+            background: #123456;
+            color: white;
+        }
+
+        .password-save:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .password-message {
+            text-align: center;
+            font-size: 12px;
+            min-height: 18px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .settings-panel {
+                width: 310px;
+            }
+
+            .hero-profile-circle {
+                width: 145px;
+                height: 145px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="student-header">
+
+    <div class="header-right">
+
+        <a href="https://www.facebook.com/share/1Dk1bg7Ntp/" class="header-link" target="_blank">
+            Facebook
+        </a>
+
+        <button type="button" class="header-link" onclick="openFeedback()">
+            Feedback
+        </button>
+
+    </div>
+
+    <div class="header-left">
+
+        <button
+            type="button"
+            class="settings-trigger"
+            onclick="openSettingsPanel()">
+            ⚙
+        </button>
+
+    </div>
+
+</header>
+
+<main class="student-page">
+
+    <section class="dashboard-hero">
+
+        <div class="hero-text">
+
+            <div class="hero-small">
+                B.Z.F Sprachbrücke
+            </div>
+
+            <h1 id="studentName">
+                Willkommen 👋
+            </h1>
+
+            <p>
+                Schön, dass du wieder da bist.
+                Deine Reise zum Deutschlernen geht weiter.
+            </p>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-profile-circle">
+
+                <img
+                    id="studentProfileImage"
+                    src="Images/logo.png"
+                    alt="Student Profile">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="dashboard-info">
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                📚
+            </div>
+
+            <div>
+                <strong id="courseCount">
+                    0
+                </strong>
+
+                <span id="courseLabel">
+                    Kurse
+                </span>
+            </div>
+
+        </div>
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <strong>
+                    Deutsch
+                </strong>
+
+                <span id="learningGoalLabel">
+                    Dein Lernziel
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="info-box progress-info">
+
+            <div class="info-icon">
+                📊
+            </div>
+
+            <div>
+
+                <strong id="progressPercent">
+                    0%
+                </strong>
+
+                <span id="progressLabel">
+                    Dein Fortschritt
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="courses-section">
+
+        <div class="courses-heading">
+
+            <div>
+
+                <span class="section-label" id="learningJourneyLabel">
+                    DEINE LERNREISE
+                </span>
+
+                <h2 id="myCoursesTitle">
+                    Meine Kurse
+                </h2>
+
+            </div>
+
+            <span
+                class="course-count"
+                id="courseCountText">
+                0 Kurse
+            </span>
+
+        </div>
+
+        <div class="courses">
+
+            <div class="course-card">
+
+                <img
+                    src="Images/courses/Kurs.A1.jpg"
+                    class="course-image"
+                    alt="Deutsch A1">
+
+                <div class="course-content">
+
+                    <span class="course-level">
+                        A1 · GRUNDSTUFE
+                    </span>
+
+                    <h3>
+                        Deutsch A1
+                    </h3>
+
+                    <p id="a1Description">
+                        Grundlagen der deutschen Sprache
+                    </p>
+
+                    <button onclick="window.location.href='A1.html'" id="a1Button">
+                        Kurs öffnen →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="course-card">
+
+                <img
+                    src="Images/courses/Kurs.A2.jpg"
+                    class="course-image"
+                    alt="Deutsch A2">
+
+                <div class="course-content">
+
+                    <span class="course-level">
+                        A2 · WEITERLERNEN
+                    </span>
+
+                    <h3>
+                        Deutsch A2
+                    </h3>
+
+                    <p id="a2Description">
+                        Weiterlernen und kommunizieren
+                    </p>
+
+                    <button onclick="window.location.href='a2.html'" id="a2Button">
+                        Kurs öffnen →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="course-card">
+
+                <img
+                    src="Images/courses/Im.Alltag.jpg"
+                    class="course-image"
+                    alt="Deutsch im Alltag">
+
+                <div class="course-content">
+
+                    <span class="course-level">
+                        SPRECHEN · ALLTAG
+                    </span>
+
+                    <h3>
+                        Deutsch im Alltag 🗣️
+                    </h3>
+
+                    <p id="alltagDescription">
+                        120 Tage – Deutsch sprechen
+                    </p>
+
+                    <button onclick="window.location.href='alltag.html'" id="alltagButton">
+                        Kurs öffnen →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="course-card">
+
+                <img
+                    src="Images/courses/Call.center.jpg"
+                    class="course-image"
+                    alt="Deutsch für Call Center">
+
+                <div class="course-content">
+
+                    <span class="course-level">
+                        BERUF · KOMMUNIKATION
+                    </span>
+
+                    <h3>
+                        Deutsch für Call Center 🎧
+                    </h3>
+
+                    <p id="callcenterDescription">
+                        Deutsch für Kundenservice und Beruf
+                    </p>
+
+                    <button onclick="window.location.href='callcenter.html'" id="callcenterButton">
+                        Kurs öffnen →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="dashboard-quote">
+
+        <span>
+            „
+        </span>
+
+        <p>
+            Deutsch. Nicht nur lernen. Erleben.
+        </p>
+
+        <small>
+            B.Z.F Sprachbrücke
+        </small>
+
+    </section>
+
+</main>
+
+<div
+    id="settingsOverlay"
+    class="settings-overlay"
+    onclick="closeSettingsPanel()">
+</div>
+
+<aside
+    id="settingsPanel"
+    class="settings-panel">
+
+    <div class="settings-panel-header">
+
+        <img
+            src="Images/logo.png"
+            alt="B.Z.F Sprachbrücke"
+            class="settings-panel-logo">
+
+        <button
+            type="button"
+            class="settings-panel-close"
+            onclick="closeSettingsPanel()">
+            ×
+        </button>
+
+    </div>
+
+    <div class="settings-profile">
+
+        <div class="settings-profile-image">
+
+            <img
+                id="settingsProfileImage"
+                src="Images/logo.png"
+                alt="Profilbild">
+
+        </div>
+
+        <div>
+
+            <strong id="settingsStudentName">
+                Mein Profil
+            </strong>
+
+            <span id="studentRole">
+                Student
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="settings-menu" id="settingsMenu">
+
+        <button
+            type="button"
+            onclick="showProfileSection()">
+
+            <span>👤</span>
+
+            <div>
+                <strong id="profileTitle">Mein Profil</strong>
+                <small id="profileDescription">Deine persönlichen Daten</small>
+            </div>
+
+        </button>
+
+        <button
+            type="button"
+            onclick="changePassword()">
+
+            <span>🔐</span>
+
+            <div>
+                <strong id="passwordTitle">Passwort ändern</strong>
+                <small id="passwordDescription">Dein Passwort aktualisieren</small>
+            </div>
+
+        </button>
+
+        <div class="settings-menu-item">
+
+            <span>🌐</span>
+
+            <div>
+                <strong id="languageTitle">Sprache</strong>
+                <small id="languageDescription">Sprache der Plattform</small>
+            </div>
+
+            <select id="languageSelect">
+
+                <option value="de">
+                    Deutsch
+                </option>
+
+                <option value="ar">
+                    العربية
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="profile-edit" id="profileEdit">
+
+        <div class="profile-edit-header">
+
+            <button
+                type="button"
+                class="profile-edit-back"
+                onclick="closeProfileSection()">
+                ←
+            </button>
+
+            <strong id="profileEditTitle">
+                Mein Profil
+            </strong>
+
+        </div>
+
+        <div class="profile-edit-body">
+
+            <div class="profile-edit-photo">
+
+                <div class="profile-edit-photo-circle">
+
+                    <img
+                        id="profileEditPreview"
+                        src="Images/logo.png"
+                        alt="Profilbild">
+
+                </div>
+
+                <button
+                    type="button"
+                    class="profile-photo-button"
+                    onclick="document.getElementById('profileEditImageInput').click()"
+                    id="changePhotoButton">
+                    Foto ändern
+                </button>
+
+                <input
+                    type="file"
+                    id="profileEditImageInput"
+                    accept="image/*">
+
+            </div>
+
+            <div class="profile-field">
+
+                <label id="profileNameLabel">
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    id="profileEditName"
+                    placeholder="Dein Name">
+
+            </div>
+
+            <div class="profile-field">
+
+                <label id="profilePhoneLabel">
+                    Telefonnummer
+                </label>
+
+                <input
+                    type="tel"
+                    id="profileEditPhone"
+                    placeholder="Deine Telefonnummer">
+
+            </div>
+
+            <div class="profile-field">
+
+                <label id="profileAgeLabel">
+                    Alter
+                </label>
+
+                <input
+                    type="number"
+                    id="profileEditAge"
+                    min="10"
+                    max="100"
+                    placeholder="Dein Alter">
+
+            </div>
+
+            <div class="profile-field">
+
+                <label id="profileGenderLabel">
+                    Geschlecht
+                </label>
+
+                <select id="profileEditGender">
+
+                    <option value="male">
+                        Männlich
+                    </option>
+
+                    <option value="female">
+                        Weiblich
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="profile-field">
+
+                <label id="profileEmailLabel">
+                    E-Mail
+                </label>
+
+                <input
+                    type="email"
+                    id="profileEditEmail"
+                    readonly>
+
+                <div class="profile-email-note" id="profileEmailNote">
+                    Die E-Mail-Adresse kann hier nicht geändert werden.
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="profile-save-button"
+                onclick="saveProfileChanges()"
+                id="profileSaveButton">
+                Änderungen speichern
+            </button>
+
+            <div
+                class="profile-message"
+                id="profileMessage">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="settings-panel-footer" id="settingsFooter">
+
+        <button
+            type="button"
+            class="settings-logout-panel"
+            onclick="logoutFromPanel()"
+            id="logoutButton">
+
+            🚪 Abmelden
+
+        </button>
+
+    </div>
+
+</aside>
+
+<div
+    id="passwordModal"
+    class="password-modal">
+
+    <div class="password-window">
+
+        <h2 id="passwordModalTitle">
+            Passwort ändern
+        </h2>
+
+        <p id="passwordModalDescription">
+            Gib dein neues Passwort ein.
+        </p>
+
+        <div class="password-field">
+
+            <label id="newPasswordLabel">
+                Neues Passwort
+            </label>
+
+            <input
+                type="password"
+                id="newPasswordInput"
+                placeholder="Mindestens 6 Zeichen">
+
+        </div>
+
+        <div class="password-field">
+
+            <label id="confirmPasswordLabel">
+                Passwort bestätigen
+            </label>
+
+            <input
+                type="password"
+                id="confirmPasswordInput"
+                placeholder="Passwort wiederholen">
+
+        </div>
+
+        <div
+            class="password-message"
+            id="passwordMessage">
+        </div>
+
+        <div class="password-actions">
+
+            <button
+                type="button"
+                class="password-cancel"
+                onclick="closePasswordModal()"
+                id="passwordCancelButton">
+                Abbrechen
+            </button>
+
+            <button
+                type="button"
+                class="password-save"
+                onclick="saveNewPassword()"
+                id="passwordSaveButton">
+                Speichern
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="feedbackModal" class="feedback-modal">
+
+    <div class="feedback-window">
+
+        <div class="feedback-header">
+
+            <img
+                src="Images/logo.png"
+                alt="B.Z.F">
+
+            <h2 id="feedbackTitle">
+                Feedback
+            </h2>
+
+            <button
+                type="button"
+                class="feedback-close"
+                onclick="closeFeedback()"
+                aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+        <div class="feedback-viewer">
+
+            <button
+                type="button"
+                class="feedback-arrow"
+                onclick="previousFeedback()"
+                aria-label="Previous">
+                ‹
+            </button>
+
+            <div class="feedback-image-container">
+
+                <img
+                    id="feedbackImage"
+                    src="Images/Feedback/Feedback%20%20%281%29.jpg"
+                    alt="Feedback">
+
+            </div>
+
+            <button
+                type="button"
+                class="feedback-arrow"
+                onclick="nextFeedback()"
+                aria-label="Next">
+                ›
+            </button>
+
+        </div>
+
+        <div class="feedback-footer">
+
+            <span id="feedbackCounter">
+                1 / 6
+            </span>
+
+            <button
+                type="button"
+                class="feedback-back"
+                onclick="closeFeedback()"
+                id="feedbackBackButton">
+                رجوع
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="script.js"></script>
+
+<script>
+
+const courseSteps = {
+    A1: 24,
+    A2: 24,
+    Alltag: 120,
+    CallCenter: 24
+};
+
+async function loadStudentProgress() {
+
+    try {
+
+        const {
+            data: { user },
+            error: userError
+        } = await supabaseClient.auth.getUser();
+
+        if (userError || !user) {
+            console.log("Kein Benutzer gefunden.");
+            return;
+        }
+
+        const email = user.email;
+
+        const {
+            data: subscriptions,
+            error: subscriptionError
+        } = await supabaseClient
+            .from("subscriptions")
+            .select("course")
+            .eq("email", email);
+
+        if (subscriptionError) {
+
+            console.error(
+                "Subscription error:",
+                subscriptionError
+            );
+
+            return;
+        }
+
+        const validSubscriptions =
+            (subscriptions || []).filter(
+                subscription =>
+                    courseSteps[subscription.course]
+            );
+
+        const numberOfCourses =
+            validSubscriptions.length;
+
+        document.getElementById(
+            "courseCount"
+        ).textContent =
+            numberOfCourses;
+
+        document.getElementById(
+            "courseCountText"
+        ).textContent =
+            numberOfCourses === 1
+                ? "1 Kurs"
+                : numberOfCourses + " Kurse";
+
+        let totalSteps = 0;
+        let completedSteps = 0;
+
+        const progressKey =
+            "bzf_progress_" + email;
+
+        const savedProgress =
+            JSON.parse(
+                localStorage.getItem(
+                    progressKey
+                ) || "{}"
+            );
+
+        for (
+            const subscription
+            of validSubscriptions
+        ) {
+
+            const course =
+                subscription.course;
+
+            totalSteps +=
+                courseSteps[course];
+
+            if (course === "A1") {
+
+                for (
+                    const stepKey
+                    of Object.keys(
+                        savedProgress
+                    )
+                ) {
+
+                    if (
+                        stepKey.startsWith(
+                            "a1_lesson_"
+                        )
+                    ) {
+
+                        completedSteps++;
+
+                    }
+
+                }
+
+            }
+
+        }
+
+        let progress = 0;
+
+        if (totalSteps > 0) {
+
+            progress =
+                Math.round(
+                    (
+                        completedSteps /
+                        totalSteps
+                    ) * 100
+                );
+
+        }
+
+        document.getElementById(
+            "progressPercent"
+        ).textContent =
+            progress + "%";
+
+    } catch (error) {
+
+        console.error(
+            "Progress error:",
+            error
+        );
+
+    }
+
+}
+
+loadStudentProgress();
+
+</script>
+
+<script>
+
+let currentFeedback = 1;
+
+const totalFeedback = 6;
+
+function getFeedbackPath(number) {
+
+    return "Images/Feedback/Feedback%20%20%28"
+        + number
+        + "%29.jpg";
+
+}
+
+function updateFeedbackImage() {
+
+    const image =
+        document.getElementById(
+            "feedbackImage"
+        );
+
+    const counter =
+        document.getElementById(
+            "feedbackCounter"
+        );
+
+    image.src =
+        getFeedbackPath(
+            currentFeedback
+        );
+
+    counter.textContent =
+        currentFeedback
+        + " / "
+        + totalFeedback;
+
+}
+
+function openFeedback() {
+
+    currentFeedback = 1;
+
+    updateFeedbackImage();
+
+    document
+        .getElementById("feedbackModal")
+        .classList.add("active");
+
+    document.body
+        .classList.add("feedback-open");
+
+}
+
+function closeFeedback() {
+
+    document
+        .getElementById("feedbackModal")
+        .classList.remove("active");
+
+    document.body
+        .classList.remove("feedback-open");
+
+}
+
+function nextFeedback() {
+
+    currentFeedback++;
+
+    if (
+        currentFeedback >
+        totalFeedback
+    ) {
+
+        currentFeedback = 1;
+
+    }
+
+    updateFeedbackImage();
+
+}
+
+function previousFeedback() {
+
+    currentFeedback--;
+
+    if (
+        currentFeedback < 1
+    ) {
+
+        currentFeedback =
+            totalFeedback;
+
+    }
+
+    updateFeedbackImage();
+
+}
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        const modal =
+            document.getElementById(
+                "feedbackModal"
+            );
+
+        if (
+            !modal.classList.contains(
+                "active"
+            )
+        ) {
+
+            return;
+
+        }
+
+        if (event.key === "Escape") {
+            closeFeedback();
+        }
+
+        if (event.key === "ArrowRight") {
+            nextFeedback();
+        }
+
+        if (event.key === "ArrowLeft") {
+            previousFeedback();
+        }
+
+    }
+);
+
+</script>
+
+<script>
+
+function openSettingsPanel() {
+
+    document
+        .getElementById("settingsPanel")
+        .classList.add("active");
+
+    document
+        .getElementById("settingsOverlay")
+        .classList.add("active");
+
+    loadSettingsProfile();
+
+}
+
+function closeSettingsPanel() {
+
+    document
+        .getElementById("settingsPanel")
+        .classList.remove("active");
+
+    document
+        .getElementById("settingsOverlay")
+        .classList.remove("active");
+
+    closeProfileSection();
+
+}
+
+async function loadSettingsProfile() {
+
+    try {
+
+        const {
+            data: { user },
+            error
+        } = await supabaseClient.auth.getUser();
+
+        if (error || !user) {
+            return;
+        }
+
+        const metadata =
+            user.user_metadata || {};
+
+        const name =
+            metadata.name ||
+            "Mein Profil";
+
+        const phone =
+            metadata.phone ||
+            "";
+
+        const age =
+            metadata.age ||
+            "";
+
+        const gender =
+            metadata.gender ||
+            "female";
+
+        const settingsName =
+            document.getElementById(
+                "settingsStudentName"
+            );
+
+        if (settingsName) {
+            settingsName.textContent =
+                name;
+        }
+
+        const heroImage =
+            document.getElementById(
+                "studentProfileImage"
+            );
+
+        const settingsImage =
+            document.getElementById(
+                "settingsProfileImage"
+            );
+
+        const editImage =
+            document.getElementById(
+                "profileEditPreview"
+            );
+
+        if (metadata.profile_image) {
+
+            let imageUrl =
+                metadata.profile_image;
+
+            if (
+                !imageUrl.startsWith("http")
+            ) {
+
+                const {
+                    data: publicUrlData
+                } =
+                    supabaseClient
+                        .storage
+                        .from("profile-images")
+                        .getPublicUrl(
+                            metadata.profile_image
+                        );
+
+                imageUrl =
+                    publicUrlData?.publicUrl ||
+                    "Images/logo.png";
+
+            }
+
+            if (heroImage) {
+                heroImage.src =
+                    imageUrl;
+            }
+
+            if (settingsImage) {
+                settingsImage.src =
+                    imageUrl;
+            }
+
+            if (editImage) {
+                editImage.src =
+                    imageUrl;
+            }
+
+        }
+
+        const editName =
+            document.getElementById(
+                "profileEditName"
+            );
+
+        const editPhone =
+            document.getElementById(
+                "profileEditPhone"
+            );
+
+        const editAge =
+            document.getElementById(
+                "profileEditAge"
+            );
+
+        const editGender =
+            document.getElementById(
+                "profileEditGender"
+            );
+
+        const editEmail =
+            document.getElementById(
+                "profileEditEmail"
+            );
+
+        if (editName) {
+            editName.value = name;
+        }
+
+        if (editPhone) {
+            editPhone.value = phone;
+        }
+
+        if (editAge) {
+            editAge.value = age;
+        }
+
+        if (editGender) {
+            editGender.value = gender;
+        }
+
+        if (editEmail) {
+            editEmail.value =
+                user.email || "";
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Profile error:",
+            error
+        );
+
+    }
+
+}
+
+loadSettingsProfile();
+
+function showProfileSection() {
+
+    document
+        .getElementById("settingsMenu")
+        .classList.add("hidden");
+
+    document
+        .getElementById("settingsFooter")
+        .classList.add("hidden");
+
+    document
+        .getElementById("profileEdit")
+        .classList.add("active");
+
+    loadSettingsProfile();
+
+}
+
+function closeProfileSection() {
+
+    const menu =
+        document.getElementById(
+            "settingsMenu"
+        );
+
+    const footer =
+        document.getElementById(
+            "settingsFooter"
+        );
+
+    const profileEdit =
+        document.getElementById(
+            "profileEdit"
+        );
+
+    if (menu) {
+        menu.classList.remove("hidden");
+    }
+
+    if (footer) {
+        footer.classList.remove("hidden");
+    }
+
+    if (profileEdit) {
+        profileEdit.classList.remove("active");
+    }
+
+}
+
+let selectedProfileImage = null;
+
+const profileEditImageInput =
+    document.getElementById(
+        "profileEditImageInput"
+    );
+
+if (profileEditImageInput) {
+
+    profileEditImageInput.addEventListener(
+        "change",
+        function() {
+
+            const file =
+                this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            if (!file.type.startsWith("image/")) {
+
+                alert(
+                    currentLanguage === "ar"
+                        ? "من فضلك اختاري صورة صحيحة."
+                        : "Bitte wähle ein gültiges Bild aus."
+                );
+
+                this.value = "";
+                return;
+
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+
+                alert(
+                    currentLanguage === "ar"
+                        ? "الصورة يجب ألا تتجاوز 5 ميجابايت."
+                        : "Das Bild darf maximal 5 MB groß sein."
+                );
+
+                this.value = "";
+                return;
+
+            }
+
+            selectedProfileImage = file;
+
+            const reader =
+                new FileReader();
+
+            reader.onload =
+                function(event) {
+
+                    const preview =
+                        document.getElementById(
+                            "profileEditPreview"
+                        );
+
+                    if (preview) {
+                        preview.src =
+                            event.target.result;
+                    }
+
+                };
+
+            reader.readAsDataURL(file);
+
+        }
+    );
+
+}
+
+async function saveProfileChanges() {
+
+    const saveButton =
+        document.getElementById(
+            "profileSaveButton"
+        );
+
+    const message =
+        document.getElementById(
+            "profileMessage"
+        );
+
+    const name =
+        document.getElementById(
+            "profileEditName"
+        ).value.trim();
+
+    const phone =
+        document.getElementById(
+            "profileEditPhone"
+        ).value.trim();
+
+    const age =
+        document.getElementById(
+            "profileEditAge"
+        ).value.trim();
+
+    const gender =
+        document.getElementById(
+            "profileEditGender"
+        ).value;
+
+    if (!name || !phone || !age || !gender) {
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "من فضلك املئي كل البيانات."
+                : "Bitte fülle alle Felder aus.";
+
+        message.style.color =
+            "#b42318";
+
+        return;
+
+    }
+
+    if (
+        Number(age) < 10 ||
+        Number(age) > 100
+    ) {
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "من فضلك أدخلي عمرًا صحيحًا."
+                : "Bitte gib ein gültiges Alter ein.";
+
+        message.style.color =
+            "#b42318";
+
+        return;
+
+    }
+
+    saveButton.disabled = true;
+
+    message.textContent =
+        currentLanguage === "ar"
+            ? "يتم حفظ البيانات..."
+            : "Daten werden gespeichert...";
+
+    message.style.color =
+        "#123456";
+
+    try {
+
+        const {
+            data: {
+                user
+            },
+            error: userError
+        } =
+            await supabaseClient.auth.getUser();
+
+        if (userError || !user) {
+
+            throw new Error(
+                currentLanguage === "ar"
+                    ? "لم يتم العثور على الحساب."
+                    : "Benutzer nicht gefunden."
+            );
+
+        }
+
+        let profileImagePath =
+            user.user_metadata?.profile_image ||
+            "";
+
+        if (selectedProfileImage) {
+
+            const filePath =
+                user.id +
+                "/profile.jpg";
+
+            const {
+                error: uploadError
+            } =
+                await supabaseClient
+                    .storage
+                    .from("profile-images")
+                    .upload(
+                        filePath,
+                        selectedProfileImage,
+                        {
+                            upsert: true,
+                            contentType:
+                                selectedProfileImage.type
+                        }
+                    );
+
+            if (uploadError) {
+
+                console.error(
+                    "Profile image upload error:",
+                    uploadError
+                );
+
+                throw new Error(
+                    currentLanguage === "ar"
+                        ? "لم يتم رفع الصورة: " + uploadError.message
+                        : "Profilbild konnte nicht hochgeladen werden: " + uploadError.message
+                );
+
+            }
+
+            profileImagePath =
+                filePath;
+
+        }
+
+        /*
+         * تحديث بيانات الطالب في جدول students
+         */
+        const {
+            error: studentUpdateError
+        } =
+            await supabaseClient
+                .from("students")
+                .update({
+                    name: name,
+                    phone: phone,
+                    age: Number(age),
+                    gender: gender
+                })
+                .eq("id", user.id);
+
+        if (studentUpdateError) {
+
+            console.error(
+                "Students table update error:",
+                studentUpdateError
+            );
+
+            throw new Error(
+                currentLanguage === "ar"
+                    ? "لم يتم تحديث بيانات الطالب في قاعدة البيانات: " + studentUpdateError.message
+                    : "Die Studentendaten konnten nicht in der Datenbank aktualisiert werden: " + studentUpdateError.message
+            );
+
+        }
+
+        const {
+            error: updateError
+        } =
+            await supabaseClient.auth.updateUser({
+
+                data: {
+
+                    name: name,
+                    phone: phone,
+                    age: Number(age),
+                    gender: gender,
+                    profile_image:
+                        profileImagePath
+
+                }
+
+            });
+
+        if (updateError) {
+
+            throw updateError;
+
+        }
+
+        const {
+            data: publicUrlData
+        } =
+            supabaseClient
+                .storage
+                .from("profile-images")
+                .getPublicUrl(
+                    profileImagePath
+                );
+
+        const imageUrl =
+            (publicUrlData?.publicUrl ||
+            "Images/logo.png") +
+            (publicUrlData?.publicUrl
+                ? "?t=" + Date.now()
+                : "");
+
+        document.getElementById(
+            "studentName"
+        ).textContent =
+            "Willkommen, " + name;
+
+        document.getElementById(
+            "settingsStudentName"
+        ).textContent =
+            name;
+
+        document.getElementById(
+            "studentProfileImage"
+        ).src =
+            imageUrl;
+
+        document.getElementById(
+            "settingsProfileImage"
+        ).src =
+            imageUrl;
+
+        document.getElementById(
+            "profileEditPreview"
+        ).src =
+            imageUrl;
+
+        selectedProfileImage = null;
+
+        document.getElementById(
+            "profileEditImageInput"
+        ).value = "";
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "تم حفظ بياناتك بنجاح! 🎉"
+                : "Dein Profil wurde erfolgreich aktualisiert! 🎉";
+
+        message.style.color =
+            "#16803c";
+
+    } catch (error) {
+
+        console.error(
+            "Save profile error:",
+            error
+        );
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "حدث خطأ: " + error.message
+                : "Fehler: " + error.message;
+
+        message.style.color =
+            "#b42318";
+
+    }
+
+    saveButton.disabled = false;
+
+}
+
+function changePassword() {
+
+    const modal =
+        document.getElementById(
+            "passwordModal"
+        );
+
+    const newPassword =
+        document.getElementById(
+            "newPasswordInput"
+        );
+
+    const confirmPassword =
+        document.getElementById(
+            "confirmPasswordInput"
+        );
+
+    const message =
+        document.getElementById(
+            "passwordMessage"
+        );
+
+    newPassword.value = "";
+    confirmPassword.value = "";
+    message.textContent = "";
+
+    modal.classList.add("active");
+
+}
+
+function closePasswordModal() {
+
+    document
+        .getElementById("passwordModal")
+        .classList.remove("active");
+
+}
+
+async function saveNewPassword() {
+
+    const newPassword =
+        document.getElementById(
+            "newPasswordInput"
+        ).value;
+
+    const confirmPassword =
+        document.getElementById(
+            "confirmPasswordInput"
+        ).value;
+
+    const message =
+        document.getElementById(
+            "passwordMessage"
+        );
+
+    const saveButton =
+        document.getElementById(
+            "passwordSaveButton"
+        );
+
+    if (!newPassword || !confirmPassword) {
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "من فضلك أدخلي كلمة المرور في الحقلين."
+                : "Bitte fülle beide Felder aus.";
+
+        message.style.color =
+            "#b42318";
+
+        return;
+
+    }
+
+    if (newPassword.length < 6) {
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "كلمة المرور يجب أن تحتوي على 6 أحرف على الأقل."
+                : "Das Passwort muss mindestens 6 Zeichen enthalten.";
+
+        message.style.color =
+            "#b42318";
+
+        return;
+
+    }
+
+    if (newPassword !== confirmPassword) {
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "كلمتا المرور غير متطابقتين."
+                : "Die Passwörter stimmen nicht überein.";
+
+        message.style.color =
+            "#b42318";
+
+        return;
+
+    }
+
+    saveButton.disabled = true;
+
+    message.textContent =
+        currentLanguage === "ar"
+            ? "يتم تغيير كلمة المرور..."
+            : "Passwort wird geändert...";
+
+    message.style.color =
+        "#123456";
+
+    try {
+
+        const {
+            error
+        } =
+            await supabaseClient.auth.updateUser({
+                password: newPassword
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "تم تغيير كلمة المرور بنجاح! 🎉"
+                : "Dein Passwort wurde erfolgreich geändert! 🎉";
+
+        message.style.color =
+            "#16803c";
+
+        setTimeout(
+            function() {
+                closePasswordModal();
+            },
+            1300
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Password update error:",
+            error
+        );
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "حدث خطأ: " + error.message
+                : "Fehler: " + error.message;
+
+        message.style.color =
+            "#b42318";
+
+    }
+
+    saveButton.disabled = false;
+
+}
+
+async function logoutFromPanel() {
+
+    const {
+        error
+    } =
+        await supabaseClient.auth.signOut();
+
+    if (error) {
+
+        console.error(
+            "Logout error:",
+            error
+        );
+
+        return;
+    }
+
+    window.location.href =
+        "login.html";
+
+}
+
+</script>
+
+<script>
+
+let currentLanguage =
+    localStorage.getItem("bzf_language") || "de";
+
+const translations = {
+
+    de: {
+        studentRole: "Student",
+        profileTitle: "Mein Profil",
+        profileDescription: "Deine persönlichen Daten",
+        passwordTitle: "Passwort ändern",
+        passwordDescription: "Dein Passwort aktualisieren",
+        languageTitle: "Sprache",
+        languageDescription: "Sprache der Plattform",
+        logoutButton: "🚪 Abmelden",
+        learningGoalLabel: "Dein Lernziel",
+        progressLabel: "Dein Fortschritt",
+        learningJourneyLabel: "DEINE LERNREISE",
+        myCoursesTitle: "Meine Kurse",
+        a1Description: "Grundlagen der deutschen Sprache",
+        a1Button: "Kurs öffnen →",
+        a2Description: "Weiterlernen und kommunizieren",
+        a2Button: "Kurs öffnen →",
+        alltagDescription: "120 Tage – Deutsch sprechen",
+        alltagButton: "Kurs öffnen →",
+        callcenterDescription: "Deutsch für Kundenservice und Beruf",
+        callcenterButton: "Kurs öffnen →",
+        feedbackTitle: "Feedback",
+        feedbackBackButton: "Zurück",
+        profileEditTitle: "Mein Profil",
+        profileNameLabel: "Name",
+        profilePhoneLabel: "Telefonnummer",
+        profileAgeLabel: "Alter",
+        profileGenderLabel: "Geschlecht",
+        profileEmailLabel: "E-Mail",
+        profileEmailNote: "Die E-Mail-Adresse kann hier nicht geändert werden.",
+        changePhotoButton: "Foto ändern",
+        profileSaveButton: "Änderungen speichern",
+        passwordModalTitle: "Passwort ändern",
+        passwordModalDescription: "Gib dein neues Passwort ein.",
+        newPasswordLabel: "Neues Passwort",
+        confirmPasswordLabel: "Passwort bestätigen",
+        passwordCancelButton: "Abbrechen",
+        passwordSaveButton: "Speichern"
+    },
+
+    ar: {
+        studentRole: "طالب",
+        profileTitle: "ملفي الشخصي",
+        profileDescription: "بياناتك الشخصية",
+        passwordTitle: "تغيير كلمة المرور",
+        passwordDescription: "تحديث كلمة المرور",
+        languageTitle: "اللغة",
+        languageDescription: "لغة المنصة",
+        logoutButton: "🚪 تسجيل الخروج",
+        learningGoalLabel: "هدفك في التعلم",
+        progressLabel: "تقدمك",
+        learningJourneyLabel: "رحلتك التعليمية",
+        myCoursesTitle: "كورساتي",
+        a1Description: "أساسيات اللغة الألمانية",
+        a1Button: "فتح الكورس ←",
+        a2Description: "التعلم والتواصل بشكل أكبر",
+        a2Button: "فتح الكورس ←",
+        alltagDescription: "120 يومًا – تحدث بالألمانية",
+        alltagButton: "فتح الكورس ←",
+        callcenterDescription: "الألمانية لخدمة العملاء والعمل",
+        callcenterButton: "فتح الكورس ←",
+        feedbackTitle: "آراء الطلاب",
+        feedbackBackButton: "رجوع",
+        profileEditTitle: "ملفي الشخصي",
+        profileNameLabel: "الاسم",
+        profilePhoneLabel: "رقم الهاتف",
+        profileAgeLabel: "العمر",
+        profileGenderLabel: "النوع",
+        profileEmailLabel: "البريد الإلكتروني",
+        profileEmailNote: "لا يمكن تغيير البريد الإلكتروني من هنا.",
+        changePhotoButton: "تغيير الصورة",
+        profileSaveButton: "حفظ التغييرات",
+        passwordModalTitle: "تغيير كلمة المرور",
+        passwordModalDescription: "أدخلي كلمة المرور الجديدة.",
+        newPasswordLabel: "كلمة المرور الجديدة",
+        confirmPasswordLabel: "تأكيد كلمة المرور",
+        passwordCancelButton: "إلغاء",
+        passwordSaveButton: "حفظ"
+    }
+
+};
+
+function applyLanguage(language) {
+
+    currentLanguage = language;
+
+    localStorage.setItem(
+        "bzf_language",
+        language
+    );
+
+    const texts =
+        translations[language];
+
+    document.documentElement.lang =
+        language;
+
+    document.documentElement.dir =
+        language === "ar"
+            ? "rtl"
+            : "ltr";
+
+    Object.keys(texts).forEach(
+        function(id) {
+
+            const element =
+                document.getElementById(id);
+
+            if (element) {
+                element.textContent =
+                    texts[id];
+            }
+
+        }
+    );
+
+    const courseCount =
+        document.getElementById(
+            "courseCount"
+        );
+
+    const courseCountText =
+        document.getElementById(
+            "courseCountText"
+        );
+
+    if (courseCount && courseCountText) {
+
+        const count =
+            parseInt(
+                courseCount.textContent
+            ) || 0;
+
+        if (language === "ar") {
+
+            courseCountText.textContent =
+                count === 1
+                    ? "كورس واحد"
+                    : count + " كورسات";
+
+            document.getElementById(
+                "courseLabel"
+            ).textContent =
+                "كورسات";
+
+        } else {
+
+            courseCountText.textContent =
+                count === 1
+                    ? "1 Kurs"
+                    : count + " Kurse";
+
+            document.getElementById(
+                "courseLabel"
+            ).textContent =
+                "Kurse";
+
+        }
+
+    }
+
+    const studentName =
+        document.getElementById(
+            "studentName"
+        );
+
+    if (
+        studentName &&
+        (
+            studentName.textContent.trim() ===
+            "Willkommen 👋" ||
+            studentName.textContent.trim() ===
+            "مرحبًا 👋"
+        )
+    ) {
+
+        studentName.textContent =
+            language === "ar"
+                ? "مرحبًا 👋"
+                : "Willkommen 👋";
+
+    }
+
+}
+
+const languageSelect =
+    document.getElementById(
+        "languageSelect"
+    );
+
+if (languageSelect) {
+
+    languageSelect.value =
+        currentLanguage;
+
+    languageSelect.addEventListener(
+        "change",
+        function() {
+
+            applyLanguage(
+                this.value
+            );
+
+        }
+    );
+
+}
+
+applyLanguage(currentLanguage);
+
+document
+    .getElementById("passwordModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target ===
+                this
+            ) {
+
+                closePasswordModal();
+
+            }
+
+        }
+    );
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            const passwordModal =
+                document.getElementById(
+                    "passwordModal"
+                );
+
+            if (
+                passwordModal &&
+                passwordModal.classList.contains(
+                    "active"
+                )
+            ) {
+
+                closePasswordModal();
+
+                return;
+
+            }
+
+            closeSettingsPanel();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

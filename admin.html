@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>B.Z.F Sprachbrücke - Admin</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="student-page">
+
+    <div class="a1-title">
+
+        <h1>B.Z.F Sprachbrücke</h1>
+
+        <p>Admin Panel 👑</p>
+
+    </div>
+
+
+    <div class="lesson-card">
+
+        <h2>Lesson Access</h2>
+
+        <br>
+
+        <label>
+            Student E-Mail
+        </label>
+
+        <input
+            type="email"
+            id="studentEmail"
+            placeholder="student@email.com"
+        >
+
+
+        <br><br>
+
+
+        <label>
+            Lektion
+        </label>
+
+        <select id="lessonNumber">
+
+            <option value="1">Lektion 1</option>
+            <option value="2">Lektion 2</option>
+            <option value="3">Lektion 3</option>
+            <option value="4">Lektion 4</option>
+            <option value="5">Lektion 5</option>
+            <option value="6">Lektion 6</option>
+            <option value="7">Lektion 7</option>
+            <option value="8">Lektion 8</option>
+            <option value="9">Lektion 9</option>
+            <option value="10">Lektion 10</option>
+            <option value="11">Lektion 11</option>
+            <option value="12">Lektion 12</option>
+
+        </select>
+
+
+        <br><br>
+
+
+        <button onclick="openLesson()">
+            🔓 Lektion öffnen
+        </button>
+
+
+        <button onclick="closeLesson()">
+            🔒 Lektion schließen
+        </button>
+
+
+        <p id="message"></p>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="lesson-card">
+
+        <h2>Aktuelle Freischaltung</h2>
+
+        <div id="currentAccess">
+            Lade...
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <button onclick="window.location.href='student.html'">
+        Zurück
+    </button>
+
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+const SUPABASE_URL =
+    "https://lzooytiklkroafogjfex.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_SZZ-L2UjYpH0BsepiOsm6A_glMCothd";
+
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+
+// ==============================
+// التأكد إن المستخدم Admin
+// ==============================
+
+async function checkAdmin() {
+
+    const {
+        data: { user },
+        error
+    } = await supabaseClient.auth.getUser();
+
+
+    if (error || !user) {
+
+        window.location.href = "login.html";
+
+        return false;
+
+    }
+
+
+    const { data: admin, error: adminError } =
+        await supabaseClient
+            .from("admins")
+            .select("email")
+            .eq("email", user.email)
+            .maybeSingle();
+
+
+    if (adminError || !admin) {
+
+        alert("⛔ Access denied");
+
+        window.location.href = "student.html";
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
+
+// ==============================
+// فتح Lektion
+// ==============================
+
+async function openLesson() {
+
+    const email =
+        document.getElementById("studentEmail")
+            .value.trim()
+            .toLowerCase();
+
+    const lesson =
+        Number(
+            document.getElementById("lessonNumber").value
+        );
+
+    const message =
+        document.getElementById("message");
+
+
+    if (!email) {
+
+        message.innerHTML =
+            "اكتبي إيميل الطالب أولًا.";
+
+        return;
+
+    }
+
+
+    const { error } =
+        await supabaseClient
+            .from("lesson_access")
+            .upsert(
+                {
+                    email: email,
+                    lesson_number: lesson,
+                    is_open: true
+                },
+                {
+                    onConflict: "email,lesson_number"
+                }
+            );
+
+
+    if (error) {
+
+        console.error(error);
+
+        message.innerHTML =
+            "❌ حصل خطأ: " + error.message;
+
+        return;
+
+    }
+
+
+    message.innerHTML =
+        "✅ Lektion " + lesson +
+        " wurde geöffnet.";
+
+
+    loadAccess(email);
+
+}
+
+
+// ==============================
+// قفل Lektion
+// ==============================
+
+async function closeLesson() {
+
+    const email =
+        document.getElementById("studentEmail")
+            .value.trim()
+            .toLowerCase();
+
+    const lesson =
+        Number(
+            document.getElementById("lessonNumber").value
+        );
+
+    const message =
+        document.getElementById("message");
+
+
+    if (!email) {
+
+        message.innerHTML =
+            "اكتبي إيميل الطالب أولًا.";
+
+        return;
+
+    }
+
+
+    const { error } =
+        await supabaseClient
+            .from("lesson_access")
+            .update({
+                is_open: false
+            })
+            .eq("email", email)
+            .eq("lesson_number", lesson);
+
+
+    if (error) {
+
+        console.error(error);
+
+        message.innerHTML =
+            "❌ حصل خطأ: " + error.message;
+
+        return;
+
+    }
+
+
+    message.innerHTML =
+        "🔒 Lektion " + lesson +
+        " wurde geschlossen.";
+
+
+    loadAccess(email);
+
+}
+
+
+// ==============================
+// عرض صلاحيات الطالب
+// ==============================
+
+async function loadAccess(email) {
+
+    const box =
+        document.getElementById("currentAccess");
+
+
+    if (!email) {
+
+        box.innerHTML =
+            "اكتبي إيميل الطالب لرؤية صلاحياته.";
+
+        return;
+
+    }
+
+
+    const { data, error } =
+        await supabaseClient
+            .from("lesson_access")
+            .select("lesson_number,is_open")
+            .eq("email", email)
+            .eq("is_open", true)
+            .order("lesson_number");
+
+
+    if (error) {
+
+        box.innerHTML =
+            "❌ " + error.message;
+
+        return;
+
+    }
+
+
+    if (!data || data.length === 0) {
+
+        box.innerHTML =
+            "🔒 لا توجد دروس مفتوحة لهذا الطالب.";
+
+        return;
+
+    }
+
+
+    box.innerHTML =
+        data.map(function(item) {
+
+            return "🔓 Lektion " +
+                item.lesson_number;
+
+        }).join("<br>");
+
+}
+
+
+// ==============================
+// بدء الصفحة
+// ==============================
+
+async function startAdmin() {
+
+    const isAdmin =
+        await checkAdmin();
+
+
+    if (!isAdmin) {
+        return;
+    }
+
+
+    document
+        .getElementById("studentEmail")
+        .addEventListener("input", function() {
+
+            loadAccess(
+                this.value.trim().toLowerCase()
+            );
+
+        });
+
+}
+
+
+startAdmin();
+
+</script>
+
+</body>
+
+</html>

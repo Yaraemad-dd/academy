@@ -1,0 +1,2969 @@
+/* ===== General ===== */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+
+/* ===== Home Page ===== */
+
+.home-page {
+    background-image: url("Images/background.jpg");
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+.logo {
+    width: 200px;
+    position: absolute;
+    top: 15px;
+    left: 30px;
+}
+
+
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 80px;
+    padding-right: 50px;
+}
+
+
+.text {
+    max-width: 550px;
+    position: relative;
+    z-index: 2;
+}
+
+
+.text h1 {
+    font-size: 50px;
+    color: #123456;
+}
+
+
+.text h2 {
+    font-size: 35px;
+    color: #123456;
+}
+
+
+.text p {
+    font-size: 20px;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+.characters {
+    width: 500px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+button {
+    background-color: #123456;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+/* ===== Login Page ===== */
+
+.login-page {
+    min-height: 100vh;
+
+    background-image: url("Images/background.jpg");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 80px;
+
+    position: relative;
+}
+
+
+/* Logo */
+
+.login-logo {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+}
+
+
+.login-logo img {
+    width: 200px;
+}
+
+
+/* Characters */
+
+.login-characters {
+    width: 500px;
+
+    height: auto;
+
+    object-fit: contain;
+
+    margin-left: 40px;
+}
+
+
+/* Login Box */
+
+.login-box {
+    background: white;
+
+    width: 350px;
+
+    padding: 45px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+    margin-right: 60px;
+}
+
+
+.login-box h1 {
+    color: #123456;
+
+    font-size: 30px;
+
+    margin-bottom: 10px;
+}
+
+
+.login-box h2 {
+    color: #123456;
+
+    margin-bottom: 30px;
+}
+
+
+.login-box input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 15px;
+
+    margin-bottom: 18px;
+
+    border-radius: 12px;
+
+    border: 1px solid #ccc;
+
+    font-size: 16px;
+}
+
+
+.login-box button {
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    border-radius: 12px;
+
+    border: none;
+
+    background-color: #123456;
+
+    color: white;
+
+    font-size: 17px;
+
+    cursor: pointer;
+}
+
+
+.login-box button:hover {
+    opacity: 0.9;
+}
+
+
+#message {
+    margin-top: 20px;
+
+    color: #123456;
+}
+/* ========================================
+   BZF STUDENT DASHBOARD
+======================================== */
+
+.student-page {
+    min-height: 100vh;
+    background: #f5f7fb;
+    padding: 45px 70px 80px;
+}
+
+
+/* HEADER */
+
+.student-header {
+    height: 65px;
+    background: rgb(214, 212, 212);
+    position: relative;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.student-logo {
+    width: 200px;
+    position: absolute;
+    top: 15px;
+    left: 30px;
+}
+
+
+.header-right,
+.header-left {
+    position: absolute;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-right {
+    right: 30px;
+}
+
+.header-left {
+    left: 30px;
+}
+
+.header-link {
+    text-decoration: none;
+    color: #444;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.header-link:hover {
+    color: #123456;
+}
+
+.student-header .logout-btn {
+    position: static;
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #444;
+    color: white;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.student-header .logout-btn:hover {
+    background: #0d2943;
+}
+
+
+/* HERO */
+
+.dashboard-hero {
+    max-width: 1200px;
+    min-height: 300px;
+    margin: 0 auto 30px;
+
+    background: #123456;
+    border-radius: 25px;
+
+    padding: 45px 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+    box-shadow: 0 15px 40px rgba(18, 52, 86, 0.15);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero-small {
+    color: #d9b76c;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.hero-text h1 {
+    color: white;
+    font-size: 38px;
+    margin: 0 0 12px;
+}
+
+.hero-text p {
+    color: rgba(255,255,255,0.78);
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 25px;
+    max-width: 560px;
+}
+
+.hero-button {
+    background: white;
+    color: #123456;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hero-button:hover {
+    transform: translateY(-2px);
+}
+
+
+/* HERO VISUAL */
+
+.hero-visual {
+    width: 330px;
+    height: 250px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.hero-logo-circle {
+    position: absolute;
+
+    width: 170px;
+    height: 170px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    left: 80px;
+    top: 35px;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+
+    z-index: 2;
+}
+
+.hero-logo-circle {
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+
+    left: 40px;
+    top: 0;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.14);
+
+    z-index: 2;
+}
+
+.hero-logo-circle img {
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+}
+.hero-word {
+    position: absolute;
+
+    padding: 9px 16px;
+
+    border-radius: 22px;
+
+    background: transparent;
+
+    color: white
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    z-index: 3;
+ 
+}
+
+.word-1 {
+    top: 0px;
+    left: -10px;
+    ;
+}
+
+.word-2 {
+    top: 0px;
+    right: 5px;
+}
+
+.word-3 {
+    bottom: 0cqb;
+    left: 5px;
+}
+
+.word-4 {
+    bottom: 0px;
+    right: 5px;
+}
+
+
+/* QUICK INFO */
+
+.dashboard-info {
+    max-width: 1200px;
+    margin: 0 auto 45px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.info-box {
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 20px 23px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.info-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 12px;
+
+    background: #eef3f8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+.info-box strong {
+    display: block;
+    color: #123456;
+    font-size: 17px;
+}
+
+.info-box span {
+    display: block;
+    color: #8a919a;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+
+/* COURSES SECTION */
+
+.courses-section {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.courses-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.section-label {
+    color: #b4934e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.courses-heading h2 {
+    margin: 5px 0 0;
+
+    color: #123456;
+
+    font-size: 30px;
+}
+
+.course-count {
+    color: #7d8792;
+    font-size: 13px;
+}
+
+
+/* COURSES GRID */
+
+.courses {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+/* COURSE CARD */
+
+.course-card {
+    overflow: hidden;
+
+    padding: 0;
+
+    background: #123456;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(18, 52, 86, 0.12);
+
+    transition: 0.25s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(18, 52, 86, 0.18);
+}
+
+.course-image {
+    width: 100%;
+
+    height: 205px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.course-content {
+    padding: 23px 25px 25px;
+}
+
+.course-level {
+    display: block;
+
+    color: #d9b76c;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 9px;
+}
+
+.course-content h3 {
+    margin: 0 0 8px;
+
+    color: white;
+
+    font-size: 21px;
+}
+
+.course-content p {
+    color: rgba(255,255,255,0.72);
+
+    font-size: 13px;
+
+    margin: 0 0 20px;
+}
+
+.course-content button {
+    background: white;
+
+    color: #123456;
+
+    border: none;
+
+    padding: 11px 18px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.course-content button:hover {
+    background: #f0f3f7;
+}
+
+
+/* QUOTE */
+
+.dashboard-quote {
+    max-width: 1200px;
+
+    margin: 55px auto 0;
+
+    text-align: center;
+
+    padding: 35px 20px;
+}
+
+.dashboard-quote span {
+    display: block;
+
+    color: #d9b76c;
+
+    font-size: 45px;
+
+    line-height: 20px;
+}
+
+.dashboard-quote p {
+    color: #123456;
+
+    font-size: 21px;
+
+    font-weight: 600;
+
+    margin: 15px 0 8px;
+}
+
+.dashboard-quote small {
+    color: #9299a2;
+
+    font-size: 12px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .student-page {
+        padding: 25px 18px 60px;
+    }
+
+    .student-header {
+        height: 65px;
+    }
+
+    .header-right,
+    .header-left {
+        top: 15px;
+        gap: 10px;
+    }
+
+    .header-right {
+        right: 15px;
+    }
+
+    .header-left {
+        left: 15px;
+    }
+
+    .header-link {
+        font-size: 11px;
+    }
+
+    .student-header .logout-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .dashboard-hero {
+        min-height: auto;
+        padding: 32px 25px;
+        margin-bottom: 20px;
+        border-radius: 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 27px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .dashboard-info {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 35px;
+    }
+
+    .info-box {
+        padding: 15px 18px;
+    }
+
+    .courses {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .courses-heading h2 {
+        font-size: 25px;
+    }
+
+    .course-image {
+        height: 190px;
+    }
+
+    .course-content {
+        padding: 20px;
+    }
+
+    .dashboard-quote {
+        margin-top: 35px;
+    }
+
+    .dashboard-quote p {
+        font-size: 17px;
+    }
+
+}
+
+
+/* ===== Lesson Section ===== */
+
+.lesson-section h2 {
+    color: #123456;
+}
+
+
+.lesson-card {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+    margin-bottom: 30px;
+}
+
+
+.lesson-card h3 {
+    color: #123456;
+
+    font-size: 25px;
+}
+
+
+.lesson-items {
+    display: flex;
+
+    gap: 30px;
+
+    margin-top: 25px;
+}
+
+
+.lesson-items div {
+    background: #f0f3f8;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    width: 150px;
+
+    text-align: center;
+
+    font-size: 25px;
+}
+
+
+.lesson-items p {
+    font-size: 16px;
+
+    color: #333;
+}
+
+
+.student-welcome {
+    position: absolute;
+
+    top: 30px;
+
+    right: 200px;
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    color: #123456;
+}
+
+
+.logout-btn {
+    position: fixed;
+
+    bottom: 30px;
+
+    right: 50px;
+
+    background-color: #123456;
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 25px;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+
+.logout-btn:hover {
+    opacity: 0.9;
+}
+
+
+/* ===== A1 Page ===== */
+
+.a1-top {
+    position: relative;
+
+    min-height: 270px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    margin-bottom: 0;
+
+    padding-top: 0;
+}
+
+
+.a1-title {
+    text-align: center;
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: 10px;
+}
+
+
+.a1-title h1 {
+    color: #123456;
+
+    font-size: 58px;
+
+    margin: 0 0 10px 0;
+}
+
+
+.a1-title p {
+    color: #555;
+
+    font-size: 30px;
+
+    margin: 0;
+}
+
+
+.a1-characters {
+    position: absolute;
+
+    right: -45px;
+
+    top: -35px;
+
+    width: 620px;
+
+    height: auto;
+
+    object-fit: contain;
+
+    z-index: 1;
+}
+
+
+.a1-top + .courses-title {
+    margin-top: 0;
+
+    margin-bottom: 20px;
+}
+
+
+.a1-welcome {
+    position: absolute;
+
+    top: 30px;
+
+    right: 200px;
+
+    color: #123456;
+
+    font-size: 34px;
+
+    font-weight: bold;
+
+    z-index: 5;
+}
+
+
+/* ===== Homework Page ===== */
+
+.homework-page {
+    min-height: 100vh;
+
+    background: #f5f7fb;
+
+    padding: 50px 80px;
+
+    box-sizing: border-box;
+}
+
+
+.homework-title {
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+
+.homework-title h1 {
+    color: #123456;
+
+    font-size: 45px;
+
+    margin: 0 0 8px 0;
+}
+
+
+.homework-title p {
+    color: #555;
+
+    font-size: 24px;
+
+    margin: 0;
+}
+
+
+.homework-content {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0px;
+}
+
+
+.homework-card {
+    background: white;
+
+    width: 420px;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+    box-sizing: border-box;
+}
+
+
+.homework-icon {
+    font-size: 55px;
+
+    margin-bottom: 10px;
+}
+
+
+.homework-card h2 {
+    color: #123456;
+
+    font-size: 30px;
+
+    margin: 10px 0 15px;
+}
+
+
+.homework-card p {
+    color: #555;
+
+    font-size: 18px;
+
+    line-height: 1.6;
+}
+
+
+.pages {
+    background: #f0f3f8;
+
+    color: #123456;
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    padding: 18px;
+
+    border-radius: 15px;
+
+    margin: 25px 0;
+}
+
+
+.success {
+    font-weight: bold;
+}
+
+
+.teacher-character img {
+    width: 550px;
+
+    height: auto;
+
+    display: block;
+}
+
+
+.homework-back {
+    display: block;
+
+    margin: 25px auto 0;
+
+    background-color: #123456;
+
+    color: white;
+
+    border: none;
+
+    padding: 12px 30px;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+
+    cursor: pointer;
+}
+
+
+.homework-back:hover {
+    opacity: 0.9;
+}
+
+
+/* ===== Deutsch im Alltag ===== */
+
+.alltag-page {
+    min-height: 100vh;
+
+    background: #f5f7fb;
+
+    padding: 50px 80px 80px;
+
+    box-sizing: border-box;
+}
+
+
+.alltag-header {
+    text-align: center;
+
+    margin-bottom: 40px;
+}
+
+
+.alltag-header h1 {
+    color: #123456;
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+}
+
+
+.alltag-header p {
+    color: #555;
+
+    font-size: 19px;
+}
+
+
+.thema-card {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 25px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+
+.thema-card h2 {
+    color: #123456;
+
+    font-size: 30px;
+
+    margin: 0;
+}
+
+
+.thema-card h3 {
+    color: #555;
+
+    font-size: 22px;
+
+    margin-top: 8px;
+
+    margin-bottom: 30px;
+}
+
+
+.sentence-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.sentence {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background: #f5f7fb;
+
+    padding: 14px 18px;
+
+    border-radius: 14px;
+
+    font-size: 19px;
+
+    color: #123456;
+}
+
+
+.sentence button {
+    width: 48px;
+
+    height: 42px;
+
+    padding: 0;
+
+    border-radius: 10px;
+
+    font-size: 20px;
+}
+
+
+.sentence button:hover {
+    opacity: 0.85;
+
+    transform: scale(1.04);
+}
+
+
+.back-btn {
+    display: block;
+
+    margin: 35px auto 0;
+}
+/* =========================================================
+   ⚙️ STUDENT HEADER
+   ========================================================= */
+
+.student-header-actions {
+    position: absolute;
+    right: 40px;
+    top: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* Settings Button */
+
+.settings-btn {
+    position: static;
+
+    width: 45px;
+    height: 45px;
+
+    padding: 0;
+
+    border-radius: 12px;
+
+    background: white;
+
+    color: #123456;
+
+    font-size: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+    transition: 0.2s;
+}
+
+
+.settings-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+
+/* Logout */
+
+.student-header .logout-btn {
+    position: static;
+
+    margin: 0;
+
+    padding: 11px 22px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+}
+
+/* =========================================================
+   📱 MOBILE RESPONSIVE DESIGN
+   Desktop design stays unchanged
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+
+    /* ===== General ===== */
+
+    body {
+        overflow-x: hidden;
+        /* ===== Student Header Mobile ===== */
+
+.student-header-actions {
+    right: 15px;
+
+    top: 15px;
+
+    gap: 8px;
+}
+
+
+.settings-btn {
+    width: 40px;
+
+    height: 40px;
+
+    font-size: 19px;
+}
+
+
+.student-header .logout-btn {
+    padding: 9px 14px;
+
+    font-size: 14px;
+}
+    }
+
+
+    /* =====================================================
+       🏠 HOME PAGE
+       ===================================================== */
+
+    .home-page {
+        background-size: auto 100vh;
+
+        background-position: center top;
+
+        background-attachment: scroll;
+    }
+
+
+    .logo {
+        width: 115px;
+
+        top: 12px;
+
+        left: 18px;
+    }
+
+
+    .hero {
+        min-height: 100vh;
+
+        height: auto;
+
+        box-sizing: border-box;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: flex-start;
+
+        padding: 125px 20px 40px;
+
+        text-align: center;
+    }
+
+
+    .text {
+        width: 100%;
+
+        max-width: 100%;
+
+        order: 1;
+    }
+
+
+    .text h1 {
+        font-size: 38px;
+
+        line-height: 1.15;
+
+        margin: 0 0 15px;
+    }
+
+
+    .text h2 {
+        font-size: 27px;
+
+        line-height: 1.2;
+
+        margin: 0 0 18px;
+    }
+
+
+    .text p {
+        font-size: 17px;
+
+        line-height: 1.5;
+
+        margin: 15px 0 25px;
+    }
+
+
+    .characters {
+        width: 310px;
+
+        max-width: 90%;
+
+        height: auto;
+
+        order: 2;
+
+        margin-top: 30px;
+    }
+
+
+    button {
+        padding: 13px 28px;
+
+        font-size: 16px;
+    }
+
+
+    /* =====================================================
+       🔐 LOGIN PAGE
+       ===================================================== */
+
+    .login-page {
+        min-height: 100vh;
+
+        box-sizing: border-box;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: flex-start;
+
+        padding: 100px 20px 40px;
+
+        background-size: auto 100%;
+
+        background-position: center top;
+
+        background-attachment: scroll;
+    }
+
+
+    /* Logo */
+
+    .login-logo {
+        top: 12px;
+
+        left: 18px;
+    }
+
+
+    .login-logo img {
+        width: 115px;
+    }
+
+
+    /* Characters */
+
+    .login-characters {
+        width: 280px;
+
+        max-width: 85%;
+
+        height: auto;
+
+        margin: 20px auto 25px;
+
+        order: 1;
+    }
+
+
+    /* Login Box */
+
+    .login-box {
+        width: 100%;
+
+        max-width: 360px;
+
+        box-sizing: border-box;
+
+        padding: 30px 25px;
+
+        margin: 0 auto;
+
+        border-radius: 22px;
+
+        order: 2;
+    }
+
+
+    .login-box h1 {
+        font-size: 27px;
+
+        line-height: 1.2;
+    }
+
+
+    .login-box h2 {
+        font-size: 21px;
+
+        margin-bottom: 25px;
+    }
+
+
+    .login-box input {
+        padding: 13px;
+
+        margin-bottom: 14px;
+
+        font-size: 15px;
+    }
+
+
+    .login-box button {
+        padding: 13px;
+
+        font-size: 16px;
+
+        margin-top: 8px;
+    }
+
+
+    #message {
+        font-size: 14px;
+
+        line-height: 1.4;
+    }
+
+
+    /* =====================================================
+       👩‍🎓 STUDENT DASHBOARD
+       ===================================================== */
+
+    .student-header {
+        height: 75px;
+    }
+
+
+    .student-logo {
+        width: 115px;
+
+        top: 8px;
+
+        left: 15px;
+    }
+
+
+    .student-page {
+        min-height: 100vh;
+
+        padding: 35px 18px 100px;
+
+        margin-top: 0;
+    }
+
+
+    .student-welcome {
+        position: static;
+
+        text-align: center;
+
+        font-size: 24px;
+
+        margin: 10px 0 30px;
+    }
+
+
+    .welcome {
+        text-align: center;
+
+        margin-bottom: 30px;
+    }
+
+
+    .welcome h1 {
+        font-size: 30px;
+
+        line-height: 1.2;
+    }
+
+
+    .welcome p {
+        font-size: 17px;
+
+        line-height: 1.5;
+    }
+
+
+    .courses-title {
+        font-size: 25px;
+
+        text-align: center;
+    }
+
+
+    .courses {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        width: 100%;
+
+        max-width: 100%;
+
+        margin-bottom: 35px;
+    }
+
+
+    .course-card {
+        width: 100%;
+
+        padding: 22px;
+
+        border-radius: 18px;
+
+        box-sizing: border-box;
+    }
+
+
+    .course-card h3 {
+        font-size: 22px;
+    }
+
+
+    .course-card p {
+        font-size: 16px;
+
+        line-height: 1.5;
+    }
+
+
+    .course-card button {
+        margin-top: 15px;
+    }
+
+
+    /* =====================================================
+       📚 LESSON SECTION
+       ===================================================== */
+
+    .lesson-section h2 {
+        font-size: 25px;
+    }
+
+
+    .lesson-card {
+        padding: 20px;
+
+        border-radius: 18px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .lesson-card h3 {
+        font-size: 22px;
+
+        line-height: 1.3;
+    }
+
+
+    .lesson-items {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 15px;
+
+        margin-top: 20px;
+    }
+
+
+    .lesson-items div {
+        width: auto;
+
+        padding: 15px;
+
+        border-radius: 14px;
+
+        font-size: 20px;
+    }
+
+
+    .lesson-items p {
+        font-size: 14px;
+    }
+
+
+    /* =====================================================
+       🇩🇪 A1 PAGE
+       ===================================================== */
+
+    .a1-top {
+        min-height: auto;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        padding: 20px 0 0;
+
+        margin-bottom: 20px;
+    }
+
+
+    .a1-title {
+        width: 100%;
+
+        margin-top: 10px;
+    }
+
+
+    .a1-title h1 {
+        font-size: 38px;
+
+        line-height: 1.15;
+    }
+
+
+    .a1-title p {
+        font-size: 20px;
+
+        line-height: 1.4;
+    }
+
+
+    .a1-characters {
+        position: static;
+
+        width: 320px;
+
+        max-width: 90%;
+
+        margin: 20px auto 0;
+
+        order: 2;
+    }
+
+
+    .a1-top + .courses-title {
+        margin-top: 15px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .a1-welcome {
+        position: static;
+
+        text-align: center;
+
+        font-size: 24px;
+
+        margin: 15px 0 20px;
+    }
+
+
+    /* =====================================================
+       📝 HOMEWORK PAGE
+       ===================================================== */
+
+    .homework-page {
+        padding: 35px 18px 60px;
+    }
+
+
+    .homework-title h1 {
+        font-size: 34px;
+
+        line-height: 1.2;
+    }
+
+
+    .homework-title p {
+        font-size: 18px;
+
+        line-height: 1.5;
+    }
+
+
+    .homework-content {
+        width: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 25px;
+    }
+
+
+    .homework-card {
+        width: 100%;
+
+        max-width: 420px;
+
+        padding: 28px 22px;
+
+        border-radius: 20px;
+    }
+
+
+    .homework-icon {
+        font-size: 45px;
+    }
+
+
+    .homework-card h2 {
+        font-size: 25px;
+    }
+
+
+    .homework-card p {
+        font-size: 16px;
+    }
+
+
+    .pages {
+        font-size: 26px;
+
+        padding: 15px;
+    }
+
+
+    .teacher-character img {
+        width: 300px;
+
+        max-width: 90%;
+
+        height: auto;
+    }
+
+
+    .homework-back {
+        margin-top: 25px;
+    }
+
+
+    /* =====================================================
+       🗣️ DEUTSCH IM ALLTAG
+       ===================================================== */
+
+    .alltag-page {
+        padding: 30px 15px 60px;
+    }
+
+
+    .alltag-header {
+        margin-bottom: 25px;
+    }
+
+
+    .alltag-header h1 {
+        font-size: 32px;
+
+        line-height: 1.2;
+    }
+
+
+    .alltag-header p {
+        font-size: 17px;
+
+        line-height: 1.5;
+    }
+
+
+    .thema-card {
+        width: 100%;
+
+        box-sizing: border-box;
+
+        padding: 22px 15px;
+
+        border-radius: 20px;
+    }
+
+
+    .thema-card h2 {
+        font-size: 25px;
+
+        line-height: 1.3;
+    }
+
+
+    .thema-card h3 {
+        font-size: 18px;
+
+        line-height: 1.4;
+
+        margin-bottom: 22px;
+    }
+
+
+    .sentence-list {
+        gap: 10px;
+    }
+
+
+    .sentence {
+        padding: 12px;
+
+        gap: 10px;
+
+        font-size: 16px;
+
+        line-height: 1.4;
+
+        box-sizing: border-box;
+    }
+
+
+    .sentence button {
+        flex-shrink: 0;
+
+        width: 44px;
+
+        height: 40px;
+
+        font-size: 18px;
+    }
+
+
+    .back-btn {
+        margin-top: 25px;
+    }
+
+
+    /* =====================================================
+       🎥 GENERAL VIDEO / MODAL SUPPORT
+       ===================================================== */
+
+    iframe {
+        max-width: 100%;
+    }
+
+}
+/* =========================
+   SETTINGS PAGE
+========================= */
+
+.settings-header {
+    height: 90px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.settings-logo {
+    position: absolute;
+    left: 30px;
+    width: 180px;
+}
+
+.settings-header h1 {
+    color: #123456;
+    font-size: 28px;
+    margin: 0;
+}
+
+.back-btn {
+    position: absolute;
+    left: 230px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #f5f7fb;
+    color: #123456;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.settings-page {
+    min-height: calc(100vh - 90px);
+    background: #f5f7fb;
+    padding: 50px 20px 80px;
+}
+
+.settings-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.settings-section {
+    margin-bottom: 35px;
+}
+
+.settings-section h2 {
+    color: #123456;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.settings-card {
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.settings-item {
+    min-height: 85px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.settings-item:last-child {
+    border-bottom: none;
+}
+
+.settings-item h3 {
+    margin: 0 0 6px;
+    color: #123456;
+    font-size: 17px;
+}
+
+.settings-item p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.settings-item button {
+    background: #123456;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.settings-item select {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    background: white;
+    color: #123456;
+    cursor: pointer;
+}
+
+.settings-logout {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: #123456;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+/* Toggle */
+
+.switch {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background: #123456;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(22px);
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .settings-header {
+        height: 75px;
+    }
+
+    .settings-logo {
+        width: 115px;
+        left: 15px;
+    }
+
+    .settings-header h1 {
+        font-size: 21px;
+    }
+
+    .back-btn {
+        left: auto;
+        right: 15px;
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+    }
+
+    .settings-page {
+        padding: 30px 15px 60px;
+    }
+
+    .settings-item {
+        padding: 18px;
+    }
+
+    .settings-item h3 {
+        font-size: 15px;
+    }
+
+    .settings-item p {
+        font-size: 12px;
+    }
+
+    .settings-item button {
+        padding: 8px 13px;
+        font-size: 13px;
+    }
+
+    .settings-item select {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+}
+.course-card {
+    overflow: hidden;
+    padding: 0;
+    background: #123456;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(18, 52, 86, 0.15);
+}
+
+.course-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.course-content {
+    padding: 22px;
+}
+
+.course-content h3 {
+    margin-top: 0;
+    color: white;
+}
+
+.course-content p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.course-content button {
+    background: white;
+    color: #123456;
+    border: none;
+    font-weight: 600;
+}
+
+.course-content button:hover {
+    background: #f0f3f7;
+    color: #123456;
+}
+.hero-word {
+    color: #ffffff !important;
+    background: transparent;
+    text-shadow: none;
+}
+.student-header-actions {
+    position: absolute;
+    right: 40px;
+    top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.header-link {
+    text-decoration: none;
+    color: #123456;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.header-link:hover {
+    color: #d9b76c;
+}
+
+.header-link.active {
+    color: #d9b76c;
+}
+
+.student-header .logout-btn {
+    position: static;
+    margin: 0;
+    padding: 11px 22px;
+    border-radius: 12px;
+    background: #123456;
+    color: white;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.student-header .logout-btn:hover {
+    background: #0d2943;
+}
+/* =========================================================
+   B.Z.F STUDENT HEADER
+   ========================================================= */
+
+.student-header {
+    height: 65px;
+ background: #f3f4f6;
+    position: relative;
+    border-bottom: 1px solid #edf0f4;
+    box-sizing: border-box;
+}
+
+/* الجانبين */
+.header-right,
+.header-left {
+    position: absolute;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* اليمين */
+.header-right {
+    right: 30px;
+}
+
+/* الشمال */
+.header-left {
+    left: 30px;
+}
+
+/* =========================================================
+   كل أزرار الهيدر نفس الشكل
+   ========================================================= */
+
+.student-header .header-link,
+.student-header .logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 38px;
+    min-width: 110px;
+    box-sizing: border-box;
+
+    padding: 0 16px;
+
+    border-radius: 9px;
+    border: none;
+
+    background: #123456;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Hover */
+.student-header .header-link:hover,
+.student-header .logout-btn:hover {
+    background: #0d2943;
+    color: #ffffff;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .student-header {
+        height: 60px;
+    }
+
+    .header-right,
+    .header-left {
+        top: 10px;
+        gap: 6px;
+    }
+
+    .header-right {
+        right: 10px;
+    }
+
+    .header-left {
+        left: 10px;
+    }
+
+    .student-header .header-link,
+    .student-header .logout-btn {
+        height: 34px;
+        min-width: auto;
+        padding: 0 9px;
+
+        border-radius: 8px;
+
+        font-size: 10px;
+    }
+}
+/* رفع محتوى الصفحة بعد الهيدر */
+.student-dashboard {
+    margin-top: -20px;
+}
+.profile-upload {
+    margin: 15px 0;
+    text-align: left;
+}
+
+.profile-upload label {
+    display: block;
+    padding: 12px 15px;
+    background: #f5f7fb;
+    border: 1px solid #e1e5eb;
+    border-radius: 10px;
+    color: #123456;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.profile-upload input[type="file"] {
+    display: none;
+}
+
+.profile-upload small {
+    display: block;
+    margin-top: 7px;
+    color: #888;
+    font-size: 11px;
+    text-align: center;
+}
+
+.profile-preview {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.profile-preview img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #123456;
+}
+/* =====================================================
+   PROFILE IMAGE UPLOAD
+===================================================== */
+
+.profile-upload {
+    width: 100%;
+    margin: 22px 0;
+    text-align: center;
+}
+
+.profile-upload input[type="file"] {
+    display: none;
+}
+
+.profile-upload-box {
+    width: 100%;
+    min-height: 125px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8f9fb;
+    border: 2px dashed #d6dce4;
+    border-radius: 18px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.profile-upload-box:hover {
+    background: #f1f4f8;
+    border-color: #123456;
+    transform: translateY(-1px);
+}
+
+.profile-upload-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 8px;
+
+    background: #123456;
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 27px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.profile-upload-title {
+    color: #123456;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.profile-upload-text {
+    margin-top: 5px;
+    color: #888;
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   PROFILE PREVIEW
+===================================================== */
+
+.profile-preview {
+    margin-top: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-preview img {
+    width: 105px;
+    height: 105px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 4px solid #123456;
+
+    box-shadow:
+        0 8px 25px rgba(18, 52, 86, .16);
+}
+
+
+/* =====================================================
+   CROP MODAL
+===================================================== */
+
+.crop-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(8, 22, 36, .72);
+
+    backdrop-filter: blur(7px);
+}
+
+.crop-modal.active {
+    display: flex;
+}
+
+
+/* =====================================================
+   CROP BOX
+===================================================== */
+
+.crop-modal-box {
+    width: min(560px, 100%);
+
+    background: white;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, .25);
+
+    animation: cropModalShow .22s ease;
+}
+
+@keyframes cropModalShow {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.crop-header {
+    min-height: 78px;
+
+    padding: 18px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #edf0f4;
+
+    box-sizing: border-box;
+}
+
+.crop-header h2 {
+    margin: 0;
+
+    color: #123456;
+
+    font-size: 20px;
+}
+
+.crop-header p {
+    margin: 5px 0 0;
+
+    color: #888;
+
+    font-size: 12px;
+}
+
+.crop-close {
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #f3f5f8;
+    color: #123456;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.crop-close:hover {
+    background: #e9edf2;
+}
+
+
+/* =====================================================
+   CROP AREA
+===================================================== */
+
+.crop-area {
+    width: 100%;
+    height: 370px;
+
+    background: #111923;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.crop-area img {
+    display: block;
+
+    max-width: 100%;
+}
+
+
+/* Cropper.js */
+
+.cropper-view-box {
+    border-radius: 50%;
+}
+
+.cropper-face {
+    border-radius: 50%;
+}
+
+.cropper-modal {
+    background-color: #07111c;
+    opacity: .72;
+}
+
+
+/* =====================================================
+   CONTROLS
+===================================================== */
+
+.crop-controls {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 18px 25px 5px;
+}
+
+.crop-control-btn {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #f1f4f7;
+    color: #123456;
+
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+.crop-control-btn:hover {
+    background: #e5eaf0;
+}
+
+#zoomRange {
+    flex: 1;
+
+    accent-color: #123456;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   HINT
+===================================================== */
+
+.crop-hint {
+    text-align: center;
+
+    padding: 8px 20px 17px;
+
+    color: #999;
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   ACTIONS
+===================================================== */
+
+.crop-actions {
+    display: flex;
+    gap: 12px;
+
+    padding: 16px 22px 22px;
+
+    border-top: 1px solid #edf0f4;
+}
+
+.crop-actions button {
+    flex: 1;
+
+    min-height: 45px;
+
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.crop-cancel-btn {
+    border: 1px solid #dce1e7;
+
+    background: white;
+
+    color: #666;
+}
+
+.crop-cancel-btn:hover {
+    background: #f6f7f9;
+}
+
+.crop-apply-btn {
+    border: none;
+
+    background: #123456;
+
+    color: white;
+
+    box-shadow: 0 5px 15px rgba(18, 52, 86, .18);
+}
+
+.crop-apply-btn:hover {
+    background: #0d2943;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .crop-modal {
+        padding: 12px;
+    }
+
+    .crop-modal-box {
+        border-radius: 20px;
+    }
+
+    .crop-area {
+        height: 310px;
+    }
+
+    .crop-header h2 {
+        font-size: 17px;
+    }
+
+    .crop-header p {
+        font-size: 11px;
+    }
+
+    .crop-actions {
+        padding: 14px 16px 17px;
+    }
+
+}
+/* =====================================================
+   FIX LOGIN CHARACTER SIZE
+===================================================== */
+
+.login-character {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto 20px;
+}
+
+.login-character img {
+    display: block;
+    width: 620px;
+    max-width: 90%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ===== A1 MOBILE FIX ===== */
+
+@media (max-width: 768px) {
+
+    /* عنوان A1 والشخصيتان */
+    .a1-top {
+        display: grid;
+        grid-template-columns: 65px minmax(0, 1fr) 65px;
+        align-items: center;
+        gap: 6px;
+        min-height: auto;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        box-sizing: border-box;
+    }
+
+    .a1-girl,
+    .a1-boy {
+        display: block;
+        position: static;
+        width: 100%;
+        max-width: 75px;
+        height: auto;
+        object-fit: contain;
+        margin: 0;
+    }
+
+    .a1-title {
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+
+    .a1-title h1 {
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.2;
+        overflow-wrap: normal;
+    }
+
+    .a1-title p {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    /* كروت الدروس */
+    .lesson-card {
+        padding: 16px;
+        margin-bottom: 16px;
+        border-radius: 16px;
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    .lesson-card h3 {
+        font-size: 20px;
+        margin-top: 0;
+    }
+
+    /* أزرار الفيديو والملف والتمارين */
+    .lesson-items {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .lesson-items div {
+        width: auto;
+        min-width: 0;
+        padding: 12px 4px;
+        box-sizing: border-box;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .lesson-items p {
+        font-size: 12px;
+        line-height: 1.3;
+        margin: 8px 0 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* نافذة الفيديو */
+    #videoModal > div {
+        width: 94%;
+        max-width: 900px;
+    }
+
+    #videoFrame {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    /* نافذة ملفات PDF */
+    #pdfModal > div {
+        width: 96%;
+        height: 90%;
+        height: 90dvh;
+        max-height: 90%;
+        border-radius: 12px;
+    }
+
+    #pdfViewer {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+}

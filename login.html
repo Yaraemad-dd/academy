@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>B.Z.F Sprachbrücke</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Cropper.js -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css"
+    >
+</head>
+
+<body>
+
+<section class="login-page">
+
+    <!-- Logo -->
+    <div class="login-logo">
+        <img src="Images/logo.png" alt="B.Z.F Sprachbrücke">
+    </div>
+
+
+    <!-- Frau Yara + Lukas + Anna -->
+    <div class="login-character">
+        <img src="Images/frau.png" alt="B.Z.F Sprachbrücke">
+    </div>
+
+
+    <!-- =========================
+         اختيار الدخول / التسجيل
+    ========================== -->
+
+    <div class="login-box" id="choice-section">
+
+        <h1>Willkommen bei B.Z.F Sprachbrücke</h1>
+
+        <p class="login-subtitle">
+            Deutsch. Nicht nur lernen. Erleben.
+        </p>
+
+        <button
+            type="button"
+            class="main-btn"
+            onclick="showLogin()">
+            Ich habe bereits ein Konto
+        </button>
+
+        <button
+            type="button"
+            class="secondary-btn"
+            onclick="showSignup()">
+            Konto erstellen
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         تسجيل الدخول
+    ========================== -->
+
+    <div
+        class="login-box"
+        id="login-section"
+        style="display:none;">
+
+        <h2>Anmelden</h2>
+
+        <input
+            type="email"
+            id="login-email"
+            placeholder="E-Mail"
+            autocomplete="email"
+        >
+
+        <input
+            type="password"
+            id="login-password"
+            placeholder="Passwort"
+            autocomplete="current-password"
+        >
+
+        <div
+            id="login-message"
+            class="form-message">
+        </div>
+
+        <button
+            type="button"
+            id="login"
+            class="main-btn">
+            Anmelden
+        </button>
+
+        <button
+            type="button"
+            class="back-btn-login"
+            onclick="showChoice()">
+            ← Zurück
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         إنشاء حساب
+    ========================== -->
+
+    <div
+        class="login-box signup-box"
+        id="signup-section"
+        style="display:none;">
+
+        <h2>Konto erstellen</h2>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Vollständiger Name"
+            autocomplete="name"
+        >
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Telefonnummer"
+            autocomplete="tel"
+        >
+
+
+        <!-- =========================
+             Geschlecht
+        ========================== -->
+
+        <div class="gender-field">
+
+            <label class="gender-label">
+                Geschlecht
+            </label>
+
+            <div class="gender-options">
+
+                <label class="gender-option">
+
+                    <input
+                        type="radio"
+                        name="gender"
+                        value="weiblich"
+                    >
+
+                    <span class="gender-card">
+
+                        <span class="gender-icon">
+                            ♀
+                        </span>
+
+                        <span class="gender-text">
+                            Weiblich
+                        </span>
+
+                    </span>
+
+                </label>
+
+
+                <label class="gender-option">
+
+                    <input
+                        type="radio"
+                        name="gender"
+                        value="männlich"
+                    >
+
+                    <span class="gender-card">
+
+                        <span class="gender-icon">
+                            ♂
+                        </span>
+
+                        <span class="gender-text">
+                            Männlich
+                        </span>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+            <!-- يحتفظ بالقيمة بنفس id القديم -->
+            <input
+                type="hidden"
+                id="gender"
+                value=""
+            >
+
+        </div>
+
+
+        <input
+            type="number"
+            id="age"
+            placeholder="Alter"
+            min="10"
+            max="100"
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="E-Mail"
+            autocomplete="email"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Passwort"
+            autocomplete="new-password"
+        >
+
+
+        <!-- =========================
+             Profilbild
+        ========================== -->
+
+        <div class="profile-upload">
+
+            <label
+                for="profileImage"
+                class="profile-upload-box">
+
+                <div class="profile-upload-icon">
+                    +
+                </div>
+
+                <div class="profile-upload-title">
+                    Profilbild hinzufügen
+                </div>
+
+                <div class="profile-upload-text">
+                    Wähle ein Foto für dein Profil.
+                </div>
+
+            </label>
+
+
+            <input
+                type="file"
+                id="profileImage"
+                accept="image/*"
+            >
+
+
+            <!-- الصورة بعد الـ Crop -->
+
+            <div
+                id="profilePreview"
+                class="profile-preview"
+                style="display:none;">
+
+                <img
+                    id="profilePreviewImage"
+                    src=""
+                    alt="Profilbild">
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="signup-message"
+            class="form-message">
+        </div>
+
+
+        <button
+            type="button"
+            id="signup"
+            class="main-btn">
+            Konto erstellen
+        </button>
+
+
+        <button
+            type="button"
+            class="back-btn-login"
+            onclick="showChoice()">
+            ← Zurück
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CROP MODAL
+====================================================== -->
+
+<div
+    id="cropModal"
+    class="crop-modal">
+
+    <div class="crop-modal-box">
+
+        <!-- Header -->
+
+        <div class="crop-header">
+
+            <div>
+
+                <h2>
+                    Profilbild auswählen
+                </h2>
+
+                <p>
+                    Passe dein Bild an dein Profil an.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="closeCropModal"
+                class="crop-close">
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- Crop Bereich -->
+
+        <div class="crop-area">
+
+            <img
+                id="cropImage"
+                src=""
+                alt="Bild bearbeiten">
+
+        </div>
+
+
+        <!-- Zoom -->
+
+        <div class="crop-controls">
+
+            <button
+                type="button"
+                id="zoomOut"
+                class="crop-control-btn">
+                −
+            </button>
+
+
+            <input
+                type="range"
+                id="zoomRange"
+                min="0.1"
+                max="3"
+                step="0.01"
+                value="1"
+            >
+
+
+            <button
+                type="button"
+                id="zoomIn"
+                class="crop-control-btn">
+                +
+            </button>
+
+        </div>
+
+
+        <div class="crop-hint">
+            Ziehe das Bild, um es zu positionieren.
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="crop-actions">
+
+            <button
+                type="button"
+                id="cancelCrop"
+                class="crop-cancel-btn">
+                Abbrechen
+            </button>
+
+
+            <button
+                type="button"
+                id="applyCrop"
+                class="crop-apply-btn">
+                Übernehmen
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SUPABASE
+====================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
+
+
+<!-- =====================================================
+     CROPPER.JS
+====================================================== -->
+
+<script
+    src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js">
+</script>
+
+
+<!-- =====================================================
+     MAIN JAVASCRIPT
+====================================================== -->
+
+<script src="script.js"></script>
+
+
+<!-- =====================================================
+     NAVIGATION
+====================================================== -->
+
+<script>
+
+function showChoice() {
+
+    document.getElementById(
+        "choice-section"
+    ).style.display = "block";
+
+    document.getElementById(
+        "login-section"
+    ).style.display = "none";
+
+    document.getElementById(
+        "signup-section"
+    ).style.display = "none";
+
+}
+
+
+function showLogin() {
+
+    document.getElementById(
+        "choice-section"
+    ).style.display = "none";
+
+    document.getElementById(
+        "login-section"
+    ).style.display = "block";
+
+    document.getElementById(
+        "signup-section"
+    ).style.display = "none";
+
+}
+
+
+function showSignup() {
+
+    document.getElementById(
+        "choice-section"
+    ).style.display = "none";
+
+    document.getElementById(
+        "login-section"
+    ).style.display = "none";
+
+    document.getElementById(
+        "signup-section"
+    ).style.display = "block";
+
+}
+
+
+/* =====================================================
+   GENDER VALUE
+===================================================== */
+
+document.querySelectorAll(
+    'input[name="gender"]'
+).forEach(function (radio) {
+
+    radio.addEventListener(
+        "change",
+        function () {
+
+            document.getElementById(
+                "gender"
+            ).value = this.value;
+
+        }
+    );
+
+});
+
+</script>
+
+
+</body>
+</html>

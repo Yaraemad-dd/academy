@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Einstellungen – B.Z.F Sprachbrücke</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="settings-header">
+
+        <button class="back-btn" onclick="window.location.href='student.html'">
+            ←
+        </button>
+
+        <img src="Images/logo.png" class="settings-logo" alt="BZF Logo">
+
+        <h1>Einstellungen</h1>
+
+    </header>
+
+
+    <main class="settings-page">
+
+        <div class="settings-container">
+
+            <!-- Konto -->
+
+            <section class="settings-section">
+
+                <h2>👤 Konto</h2>
+
+                <div class="settings-card">
+
+                    <div class="settings-item">
+                        <div>
+                            <h3>Profil</h3>
+                            <p>Deine persönlichen Daten verwalten</p>
+                        </div>
+
+                        <button>
+                            Öffnen
+                        </button>
+                    </div>
+
+
+                    <div class="settings-item">
+                        <div>
+                            <h3>Passwort ändern</h3>
+                            <p>Dein Passwort aktualisieren</p>
+                        </div>
+
+                        <button>
+                            Ändern
+                        </button>
+                    </div>
+
+
+                    <div class="settings-item">
+                        <div>
+                            <h3>E-Mail-Adresse</h3>
+                            <p>Deine E-Mail-Adresse verwalten</p>
+                        </div>
+
+                        <button>
+                            Ändern
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Darstellung -->
+
+            <section class="settings-section">
+
+                <h2>🎨 Darstellung</h2>
+
+                <div class="settings-card">
+
+                    <div class="settings-item">
+
+                        <div>
+                            <h3>Design</h3>
+                            <p>Wähle das Erscheinungsbild der Plattform</p>
+                        </div>
+
+                        <select id="themeSelect">
+
+                            <option value="light">
+                                Hell
+                            </option>
+
+                            <option value="dark">
+                                Dunkel
+                            </option>
+
+                            <option value="system">
+                                System
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Sprache -->
+
+            <section class="settings-section">
+
+                <h2>🌐 Sprache</h2>
+
+                <div class="settings-card">
+
+                    <div class="settings-item">
+
+                        <div>
+                            <h3>Plattformsprache</h3>
+                            <p>Wähle deine bevorzugte Sprache</p>
+                        </div>
+
+                        <select id="languageSelect">
+
+                            <option value="de">
+                                Deutsch
+                            </option>
+
+                            <option value="ar">
+                                العربية
+                            </option>
+
+                            <option value="en">
+                                English
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Benachrichtigungen -->
+
+            <section class="settings-section">
+
+                <h2>🔔 Benachrichtigungen</h2>
+
+                <div class="settings-card">
+
+                    <div class="settings-item">
+
+                        <div>
+                            <h3>Benachrichtigungen</h3>
+                            <p>Erhalte wichtige Informationen zu deinen Kursen</p>
+                        </div>
+
+                        <label class="switch">
+
+                            <input type="checkbox" checked>
+
+                            <span class="slider"></span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Abmelden -->
+
+            <section class="settings-section">
+
+                <button
+                    class="settings-logout"
+                    id="settingsLogoutBtn">
+
+                    🚪 Abmelden
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
